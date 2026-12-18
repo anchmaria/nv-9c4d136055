@@ -34,7 +34,7 @@
       font-family: var(--sans); font-weight: 350; line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 56rem; margin: 0 auto; padding: 3.5rem 1.25rem 4rem; }
+    .wrap { max-width: 48rem; margin: 0 auto; padding: 3.5rem 1.25rem 4rem; }
     header { text-align: center; margin-bottom: 2.5rem; }
     .eyebrow {
       font-size: .72rem; letter-spacing: .22em; text-transform: uppercase;
@@ -43,7 +43,7 @@
     h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.7rem, 4.5vw, 2.5rem); margin: 0 0 .75rem; line-height: 1.25; }
     .lede { color: var(--ink-soft); max-width: 34rem; margin: 0 auto; font-size: .98rem; }
     .cards { display: grid; gap: 1.1rem; }
-    @media (min-width: 48rem) { .cards { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 48rem) { .cards { grid-template-columns: repeat(2, 1fr); } }
     .card {
       background: var(--card); border-radius: 1.4rem; padding: 1.6rem 1.4rem 1.4rem;
       box-shadow: var(--raised); display: flex; flex-direction: column;
@@ -78,7 +78,7 @@
     <header>
       <p class="eyebrow">Закрытый предпросмотр</p>
       <h1>Школа Навара — демо-версия</h1>
-      <p class="lede">Три части проекта: сайт школы, кабинет ученика и панель управления. Тексты и детали дорабатываются; где нет данных — заглушка.</p>
+      <p class="lede">Две части проекта: сайт школы и панель управления. Тексты и детали дорабатываются; где нет данных — заглушка.</p>
     </header>
 
     <div class="cards">
@@ -91,23 +91,15 @@
           <li><a href="site/karta.html">Центры школы</a></li>
           <li><a href="site/retreat.html">Ежегодный ретрит</a></li>
           <li><a href="site/biblioteka.html">Библиотека</a></li>
+          <li><a href="site/kabinet.html">Кабинет ученика «Практика»</a></li>
           <li><a href="site/podderzhka.html">Поддержка</a></li>
           <li><a href="site/privacy.html">Политика конфиденциальности</a></li>
         </ul>
       </section>
 
       <section class="card">
-        <h2>Кабинет ученика</h2>
-        <p>Страница «Практика»: занятия, материалы и переписка ученика. Макет без входа и без данных.</p>
-        <a class="open" href="site/kabinet.html">Открыть кабинет</a>
-        <ul class="inner">
-          <li><a href="site/biblioteka.html">Библиотека материалов</a></li>
-        </ul>
-      </section>
-
-      <section class="card">
         <h2>Панель управления</h2>
-        <p>Рабочее место куратора: разделы меню сбоку. Макет без входа и без данных.</p>
+        <p>Админский кабинет: рабочее место команды школы, разделы в меню сбоку. Макет без входа и без данных.</p>
         <a class="open" href="admin/index.html">Открыть панель</a>
         <ul class="inner">
           <li><a href="admin/kalendar.html">Календарь</a></li>
