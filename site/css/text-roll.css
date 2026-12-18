@@ -1,0 +1,43 @@
+/* Цифры «перекатываются»: каждая буква переворачивается вокруг горизонтальной оси.
+   Основа — TextRoll (21st.dev, motion/react), переписан на CSS + js/text-roll.js.
+   Без JavaScript и при «меньше движения» цифры просто стоят на месте. */
+
+.roll { display: inline-block; white-space: nowrap; }
+
+.roll__ch {
+  position: relative;
+  display: inline-block;
+  perspective: 10000px;
+  transform-style: preserve-3d;
+}
+
+.roll__a,
+.roll__b {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-block;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  animation-duration: var(--roll-dur, 0.4s);
+  animation-timing-function: ease-in;
+  animation-fill-mode: both;
+}
+.roll__a { transform-origin: 50% 25%; }
+.roll__b { transform-origin: 50% 100%; transform: rotateX(90deg); }
+.roll__sp { visibility: hidden; }
+
+.roll.is-rolling .roll__a { animation-name: rollAway; animation-delay: var(--d-in); }
+.roll.is-rolling .roll__b { animation-name: rollBack; animation-delay: var(--d-out); }
+
+@keyframes rollAway { from { transform: rotateX(0); } to { transform: rotateX(90deg); } }
+@keyframes rollBack { from { transform: rotateX(90deg); } to { transform: rotateX(0); } }
+
+.roll__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

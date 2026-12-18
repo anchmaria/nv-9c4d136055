@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Календарь — управление, Навара</title>
+  <link rel="preload" href="../site/fonts/dejavu-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../site/fonts/jost-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="../site/js/theme-init.js"></script>
+  <link rel="stylesheet" href="../site/css/style.css">
+  <link rel="stylesheet" href="../site/css/theme-switcher.css">
+  <link rel="stylesheet" href="../site/css/loader.css">
+  <link rel="stylesheet" href="../site/css/glass-folder.css">
+  <link rel="stylesheet" href="../site/css/svyaz.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="icon" href="../site/img/favicon.svg" type="image/svg+xml">
+</head>
+<body class="admin no-sticky" data-section="kalendar">
+  <p class="demo-bar">Макет панели: входа и&nbsp;данных людей здесь нет. На&nbsp;сайт она не&nbsp;публикуется.</p>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html" aria-label="Навара, управление: обзор">Навара</a>
+      <div class="side">
+        <nav class="side__nav" aria-label="Разделы панели">
+          <a href="index.html" data-section="obzor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h6v6h-6zM13.5 4.5h6v6h-6zM4.5 13.5h6v6h-6zM13.5 13.5h6v6h-6z"/></svg>Обзор</a>
+          <a href="kalendar.html" data-section="kalendar" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16v13H4zM4 10.5h16M8.5 4v4M15.5 4v4"/></svg>Календарь</a>
+          <a href="soobshcheniya.html" data-section="soobshcheniya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11H11l-4.5 3.5v-3.5H4zM8 9.5h8M8 12.5h5"/></svg>Переписка</a>
+          <a href="podderzhka.html" data-section="podderzhka"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM9.8 9.8a2.3 2.3 0 1 1 3.3 2.1c-.8.4-1.1.8-1.1 1.6M12 16.2v.1"/></svg>Поддержка</a>
+          <a href="materialy.html" data-section="materialy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 18.5v-12h6l2 2.5h9v9.5z"/></svg>Материалы</a>
+          <a href="analitika.html" data-section="analitika"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6.5 16.5v-5M12 16.5V5M17.5 16.5V9"/></svg>Аналитика</a>
+          <a href="reklama.html" data-section="reklama"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l8 4.5v-13L7 10zM18 9.5a4 4 0 0 1 0 5"/></svg>Реклама</a>
+          <a href="crm.html" data-section="crm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.2 3.2 0 1 0 0-6.4A3.2 3.2 0 0 0 9 11zM3 19.5c0-3.5 2.6-5.5 6-5.5s6 2 6 5.5M16 5a3 3 0 0 1 0 5.8M17.5 14.4c2.2.6 3.5 2.4 3.5 5.1"/></svg>CRM</a>
+          <a href="dostup.html" data-section="dostup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3M12 14.5v2"/></svg>Доступ</a>
+        </nav>
+        <div class="side__role">
+          <label for="rol">Посмотреть как</label>
+          <select id="rol"><option value="admin">Администратор</option><option value="kurator">Куратор</option><option value="instruktor">Инструктор</option><option value="reklama">Помощник по&nbsp;рекламе</option></select>
+        </div>
+      </div>
+      <div class="theme-switcher-slot" data-theme-switcher></div>
+    </div>
+  </header>
+
+  <div class="top">
+    <section class="page-hero">
+      <div class="narrow">
+        <h1>Календарь</h1>
+        <p class="lede">Занятия, созвоны и&nbsp;свободное время, которое ученик бронирует сам.</p>
+        <p class="hero-note">Люди и&nbsp;сообщения вымышленные. Открой рядом <a href="../site/kabinet.html" target="_blank" rel="noopener">кабинет ученика</a>: там всё появится сразу.</p>
+      </div>
+    </section>
+  </div>
+
+  <main>
+    <section class="section sky-out" data-calendar aria-label="Календарь">
+      <div class="container work work--cal">
+        <div class="panel-card">
+          <div class="cal__bar">
+            <h2 class="cal__title" aria-live="polite"></h2>
+            <button type="button" class="round" data-prev aria-label="Прошлый месяц"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+            <button type="button" class="round" data-next aria-label="Следующий месяц"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+            <button type="button" class="quiet" data-today>Сегодня</button>
+          </div>
+          <table class="cal">
+            <thead><tr><th scope="col">Пн</th><th scope="col">Вт</th><th scope="col">Ср</th><th scope="col">Чт</th><th scope="col">Пт</th><th scope="col">Сб</th><th scope="col">Вс</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <ul class="legend">
+            <li><span class="cal__e--zanyatie"></span>Занятие</li>
+            <li><span class="cal__e--sozvon"></span>Созвон</li>
+            <li><span class="cal__e--okno"></span>Свободное время</li>
+          </ul>
+        </div>
+        <div class="panel-card day">
+          <h2 class="day__title" tabindex="-1"></h2>
+          <ul class="day__list"></ul>
+        </div>
+        <form class="panel-card" id="dobavit" data-add>
+          <h2>Добавить</h2>
+          <fieldset>
+            <legend class="sr-only">Что добавить</legend>
+            <div class="choice">
+              <label><input type="radio" name="kind" value="sozvon" checked><span>Созвон</span></label>
+              <label><input type="radio" name="kind" value="okno"><span>Свободное время</span></label>
+              <label><input type="radio" name="kind" value="zanyatie"><span>Занятие</span></label>
+            </div>
+            <p class="field-note">Свободное время ученик видит в&nbsp;кабинете и&nbsp;бронирует сам.</p>
+          </fieldset>
+          <div class="row">
+            <div class="field" data-who><label for="k-who">С&nbsp;кем</label><select id="k-who" name="who"></select></div>
+            <div class="field"><label for="k-date">День</label><input type="date" id="k-date" name="date" required></div>
+            <div class="field"><label for="k-time">Время, Дублин</label><input type="time" id="k-time" name="time" value="18:00" required></div>
+            <div class="field"><label for="k-lead">Ведёт</label><select id="k-lead" name="lead"><option>Куратор</option><option>Инструктор</option></select></div>
+          </div>
+          <button type="submit" class="btn btn-gold btn-gold--light">Добавить</button>
+          <p class="field-note" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Школа Навара, управление</p>
+      <p><a href="../site/index.html">Сайт</a></p>
+      <p><a href="../site/kabinet.html">Кабинет ученика</a></p>
+    </div>
+  </footer>
+
+  <script src="../site/js/loader.js"></script>
+  <script src="../site/js/gold-button.js"></script>
+  <script src="../site/js/theme-switcher.js"></script>
+  <script src="../site/js/header.js"></script>
+  <script src="../site/js/demo-svyaz.js"></script>
+  <script src="js/kalendar.js"></script>
+  <script src="js/roli.js"></script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Реклама — управление, Навара</title>
+  <link rel="preload" href="../site/fonts/dejavu-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../site/fonts/jost-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="../site/js/theme-init.js"></script>
+  <link rel="stylesheet" href="../site/css/style.css">
+  <link rel="stylesheet" href="../site/css/theme-switcher.css">
+  <link rel="stylesheet" href="../site/css/loader.css">
+  <link rel="stylesheet" href="../site/css/glass-folder.css">
+  <link rel="stylesheet" href="../site/css/svyaz.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="icon" href="../site/img/favicon.svg" type="image/svg+xml">
+</head>
+<body class="admin no-sticky" data-section="reklama">
+  <p class="demo-bar">Макет панели: входа и&nbsp;данных людей здесь нет. На&nbsp;сайт она не&nbsp;публикуется.</p>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html" aria-label="Навара, управление: обзор">Навара</a>
+      <div class="side">
+        <nav class="side__nav" aria-label="Разделы панели">
+          <a href="index.html" data-section="obzor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h6v6h-6zM13.5 4.5h6v6h-6zM4.5 13.5h6v6h-6zM13.5 13.5h6v6h-6z"/></svg>Обзор</a>
+          <a href="kalendar.html" data-section="kalendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16v13H4zM4 10.5h16M8.5 4v4M15.5 4v4"/></svg>Календарь</a>
+          <a href="soobshcheniya.html" data-section="soobshcheniya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11H11l-4.5 3.5v-3.5H4zM8 9.5h8M8 12.5h5"/></svg>Переписка</a>
+          <a href="podderzhka.html" data-section="podderzhka"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM9.8 9.8a2.3 2.3 0 1 1 3.3 2.1c-.8.4-1.1.8-1.1 1.6M12 16.2v.1"/></svg>Поддержка</a>
+          <a href="materialy.html" data-section="materialy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 18.5v-12h6l2 2.5h9v9.5z"/></svg>Материалы</a>
+          <a href="analitika.html" data-section="analitika"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6.5 16.5v-5M12 16.5V5M17.5 16.5V9"/></svg>Аналитика</a>
+          <a href="reklama.html" data-section="reklama" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l8 4.5v-13L7 10zM18 9.5a4 4 0 0 1 0 5"/></svg>Реклама</a>
+          <a href="crm.html" data-section="crm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.2 3.2 0 1 0 0-6.4A3.2 3.2 0 0 0 9 11zM3 19.5c0-3.5 2.6-5.5 6-5.5s6 2 6 5.5M16 5a3 3 0 0 1 0 5.8M17.5 14.4c2.2.6 3.5 2.4 3.5 5.1"/></svg>CRM</a>
+          <a href="dostup.html" data-section="dostup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3M12 14.5v2"/></svg>Доступ</a>
+        </nav>
+        <div class="side__role">
+          <label for="rol">Посмотреть как</label>
+          <select id="rol"><option value="admin">Администратор</option><option value="kurator">Куратор</option><option value="instruktor">Инструктор</option><option value="reklama">Помощник по&nbsp;рекламе</option></select>
+        </div>
+      </div>
+      <div class="theme-switcher-slot" data-theme-switcher></div>
+    </div>
+  </header>
+
+  <div class="top">
+    <section class="page-hero">
+      <div class="narrow">
+        <h1>Реклама</h1>
+        <p class="lede">Где рассказываем о&nbsp;школе, что публикуем и&nbsp;что это дало.</p>
+      </div>
+    </section>
+  </div>
+
+  <main>
+    <section class="section sky-out desk-section" aria-label="Папки">
+      <div class="container">
+        <!-- Папка = список ссылок. Как добавить свою — docs/references/glass-folder.md -->
+        <div class="desk">
+          <section class="folder" id="papka-kanaly" data-folder data-art="nebo" data-words="канал,канала,каналов">
+            <h2 class="folder__title">Каналы в Ирландии</h2>
+            <ul class="folder__files">
+              <li><a href="#telegram">Telegram-чаты</a> <small>0 €</small></li>
+              <li><a href="#facebook">Facebook-группы</a> <small>0 €</small></li>
+              <li><a href="#meta-ads">Meta Ads</a> <small>платно</small></li>
+              <li><a href="#flaer">Флаер с QR</a> <small>печать</small></li>
+              <li><a href="#eventbrite">Eventbrite и Meetup</a> <small>0 €</small></li>
+            </ul>
+            <p class="folder__note">Где рассказываем о школе</p>
+          </section>
+          <section class="folder" id="papka-rossiya" data-folder data-art="farfor" data-words="канал,канала,каналов">
+            <h2 class="folder__title">Россия и сарафан</h2>
+            <ul class="folder__files">
+              <li><a href="#email">E-mail рассылка</a> <small>0 €</small></li>
+              <li><a href="#vk-dzen">VK и Дзен</a> <small>0 €</small></li>
+              <li><a href="#sarafan">Сарафан</a> <small>0 €</small></li>
+              <li><a href="#blog">Личный блог</a> <small>0 €</small></li>
+            </ul>
+            <p class="folder__note">Письма, статьи, знакомые</p>
+          </section>
+          <section class="folder" id="papka-teksty" data-folder data-art="zoloto" data-words="раздел,раздела,разделов">
+            <h2 class="folder__title">Тексты и картинки</h2>
+            <ul class="folder__files">
+              <li><a href="#obyavleniya">Объявления</a></li>
+              <li><a href="#kartinki">Картинки</a></li>
+              <li><a href="#proverka">Перед публикацией</a></li>
+            </ul>
+            <p class="folder__note">Что публикуем</p>
+          </section>
+          <section class="folder" id="papka-ssylki" data-folder data-art="rassvet" data-words="раздел,раздела,разделов">
+            <h2 class="folder__title">Ссылки с метками</h2>
+            <ul class="folder__files">
+              <li><a href="#sdelat-ssylku">Сделать ссылку</a> <small>работает</small></li>
+              <li><a href="#metki">Метки каналов</a> <small>список</small></li>
+            </ul>
+            <p class="folder__note">Чтобы знать, откуда пришли</p>
+          </section>
+          <section class="folder" id="papka-itogi" data-folder data-art="noch" data-words="раздел,раздела,разделов">
+            <h2 class="folder__title">Бюджет и итоги</h2>
+            <ul class="folder__files">
+              <li><a href="#byudzhet">Бюджет</a></li>
+              <li><a href="#itogi-kanalov">Итоги по каналам</a> <small>из CRM</small></li>
+              <li><a href="analitika.html">Воронка и посещения</a> <small>раздел</small></li>
+            </ul>
+            <p class="folder__note">Сколько потратили и что вышло</p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- Листы: открываются по нажатию на файл в папке -->
+    <div class="files narrow">
+      <article class="file" id="telegram">
+        <h3>Telegram-чаты</h3>
+        <dl>
+          <dt>Что делаем</dt><dd>Пост-приглашение на&nbsp;созвон или вечер знакомства, с&nbsp;разрешения админов чата</dd>
+          <dt>Стоимость</dt><dd>0&nbsp;€</dd>
+          <dt>Метка</dt><dd><code>telegram</code></dd>
+          <dt>Сейчас</dt><dd><span class="todo">[не начато / идёт / пауза]</span></dd>
+        </dl>
+        <p><span class="todo">[Список чатов]</span></p>
+      </article>
+      <article class="file" id="facebook">
+        <h3>Facebook-группы</h3>
+        <dl>
+          <dt>Что делаем</dt><dd>Такой&nbsp;же пост и&nbsp;ответы на&nbsp;вопросы о&nbsp;стрессе и&nbsp;медитации</dd>
+          <dt>Стоимость</dt><dd>0&nbsp;€</dd>
+          <dt>Метка</dt><dd><code>facebook</code></dd>
+          <dt>Сейчас</dt><dd><span class="todo">[не начато / идёт / пауза]</span></dd>
+        </dl>
+        <p><span class="todo">[Список групп]</span></p>
+      </article>
+      <article class="file" id="meta-ads">
+        <h3>Meta Ads</h3>
+        <dl>
+          <dt>Что делаем</dt><dd>Реклама в&nbsp;Instagram и&nbsp;Facebook: Ирландия, язык русский, интересы йога, медитация, духовность</dd>
+          <dt>Стоимость</dt><dd>Ориентир: 5–10&nbsp;€ в&nbsp;день, тест 2&nbsp;недели</dd>
+          <dt>Метка</dt><dd><code>meta</code></dd>
+          <dt>Сейчас</dt><dd><span class="todo">[не начато / идёт / пауза]</span></dd>
+        </dl>
+        <p>Пиксель Meta на&nbsp;сайт не&nbsp;ставим. Результат видно по&nbsp;меткам в&nbsp;CRM.</p>
+      </article>
+      <article class="file" id="flaer">
+        <h3>Флаер с QR</h3>
+        <dl>
+          <dt>Что делаем</dt><dd>Магазины, йога-студии, эко-магазины, доски объявлений библиотек в&nbsp;Дублине</dd>
+          <dt>Стоимость</dt><dd>Ориентир: 30–60&nbsp;€ за&nbsp;печать</dd>
+          <dt>Метка</dt><dd><code>flyer</code></dd>
+          <dt>Сейчас</dt><dd><span class="todo">[не начато / идёт / пауза]</span></dd>
+        </dl>
+        <p><span class="todo">[Где уже висит]</span></p>
+      </article>
+      <article class="file" id="eventbrite">
+        <h3>Eventbrite и Meetup</h3>
+        <dl>
+          <dt>Что делаем</dt><dd>Бесплатный онлайн-вечер «Введение в&nbsp;медитацию (на&nbsp;русском)»</dd>
+          <dt>Стоимость</dt><dd>0&nbsp;€</dd>
+          <dt>Метка</dt><dd><code>eventbrite</code>, <code>meetup</code></dd>
+          <dt>Сейчас</dt><dd><span class="todo">[не начато / идёт / пауза]</span></dd>
+        </dl>
+      </article>
+      <article class="file" id="email">
+        <h3>E-mail рассылка</h3>
+        <dl>
+          <dt>Что делаем</dt><dd>Письма для России: там e-mail надёжнее мессенджеров</dd>
+          <dt>Стоимость</dt><dd>0&nbsp;€</dd>
+          <dt>Метка</dt><dd><code>email</code></dd>
+          <dt>Сейчас</dt><dd><span class="todo">[не начато / идёт / пауза]</span></dd>
+        </dl>
+      </article>
+      <article class="file" id="vk-dzen">
+        <h3>VK и Дзен</h3>
+        <dl>
+          <dt>Что делаем</dt><dd>Статьи</dd>
+          <dt>Стоимость</dt><dd>0&nbsp;€</dd>
+          <dt>Метка</dt><dd><code>vk</code>, <code>dzen</code></dd>
+          <dt>Сейчас</dt><dd><span class="todo">[не начато / идёт / пауза]</span></dd>
+        </dl>
+      </article>
+      <article class="file" id="sarafan">
+        <h3>Сарафан</h3>
+        <dl>
+          <dt>Что делаем</dt><dd>Тем, кто прошёл первый месяц, — просьба пригласить одного человека</dd>
+          <dt>Стоимость</dt><dd>0&nbsp;€</dd>
+          <dt>Метка</dt><dd><code>friend</code></dd>
+          <dt>Сейчас</dt><dd><span class="todo">[не начато / идёт / пауза]</span></dd>
+        </dl>
+      </article>
+      <article class="file" id="blog">
+        <h3>Личный блог</h3>
+        <dl>
+          <dt>Что делаем</dt><dd>Только личная история, без фэн-шуй и&nbsp;астрологии</dd>
+          <dt>Стоимость</dt><dd>0&nbsp;€</dd>
+          <dt>Метка</dt><dd><code>blog</code></dd>
+          <dt>Сейчас</dt><dd><span class="todo">[не начато / идёт / пауза]</span></dd>
+        </dl>
+      </article>
+      <article class="file" id="obyavleniya">
+        <h3>Объявления</h3>
+        <p>Тексты постов и&nbsp;объявлений по&nbsp;каналам.</p>
+        <p><span class="todo">[Тексты объявлений]</span></p>
+      </article>
+      <article class="file" id="kartinki">
+        <h3>Картинки</h3>
+        <p>Только свои или с&nbsp;понятными правами.</p>
+        <p>Без имени и&nbsp;фото Гуру. Янтры не&nbsp;ставим на&nbsp;первый план.</p>
+        <p><span class="todo">[Папка с готовыми картинками]</span></p>
+      </article>
+      <article class="file" id="proverka">
+        <h3>Перед публикацией</h3>
+        <p>Что проверить в&nbsp;каждом объявлении:</p>
+        <ul>
+          <li>Спокойный тон, без восклицательных знаков и&nbsp;превосходных степеней</li>
+          <li>Без сроков и&nbsp;«осталось N&nbsp;мест»</li>
+          <li>Без обещаний здоровья и&nbsp;просветления</li>
+          <li>Цены как на&nbsp;сайте: первое занятие бесплатно, дальше 9&nbsp;€</li>
+          <li>Ссылка с&nbsp;меткой канала</li>
+        </ul>
+      </article>
+      <article class="file" id="sdelat-ssylku">
+        <h3>Сделать ссылку</h3>
+        <p>Выбери канал, и&nbsp;ссылка соберётся сама. По&nbsp;ней в&nbsp;CRM видно, откуда пришёл человек.</p>
+        <form data-link-maker>
+        <div class="field">
+          <label for="m-channel">Канал</label>
+          <select id="m-channel" name="channel">
+          <option value="telegram/post">Telegram-чаты</option>
+          <option value="facebook/post">Facebook-группы</option>
+          <option value="meta/ads">Meta Ads</option>
+          <option value="flyer/qr">Флаер с QR</option>
+          <option value="eventbrite/event">Eventbrite</option>
+          <option value="meetup/event">Meetup</option>
+          <option value="email/newsletter">E-mail рассылка</option>
+          <option value="vk/post">VK</option>
+          <option value="dzen/post">Дзен</option>
+          <option value="friend/word">Сарафан</option>
+          <option value="blog/post">Личный блог</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="m-page">Куда ведёт</label>
+          <select id="m-page" name="page">
+          <option value="">Главная</option>
+          <option value="pervoe-zanyatie.html">Бесплатное первое занятие</option>
+          <option value="retreat.html">Ретрит</option>
+          <option value="biblioteka.html">Библиотека</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="m-campaign">Название поста или объявления, если нужно</label>
+          <input type="text" id="m-campaign" name="campaign" autocomplete="off">
+          <p class="field-note">Коротко, например: vecher-yanvar</p>
+        </div>
+        <div class="field">
+          <label for="m-site">Адрес сайта</label>
+          <input type="text" id="m-site" name="site" autocomplete="off" inputmode="url">
+          <p class="field-note">Появится после выбора хостинга.</p>
+        </div>
+        <p class="link-result"></p>
+        <p><button type="button" class="btn btn-gold btn-gold--light" data-copy>Скопировать</button></p>
+        <p class="field-note" role="status"></p>
+        </form>
+      </article>
+      <article class="file" id="metki">
+        <h3>Метки каналов</h3>
+        <dl>
+          <dt>Telegram-чаты</dt><dd><code>telegram</code></dd>
+          <dt>Facebook-группы</dt><dd><code>facebook</code></dd>
+          <dt>Meta Ads</dt><dd><code>meta</code></dd>
+          <dt>Флаер с QR</dt><dd><code>flyer</code></dd>
+          <dt>Eventbrite</dt><dd><code>eventbrite</code></dd>
+          <dt>Meetup</dt><dd><code>meetup</code></dd>
+          <dt>E-mail рассылка</dt><dd><code>email</code></dd>
+          <dt>VK</dt><dd><code>vk</code></dd>
+          <dt>Дзен</dt><dd><code>dzen</code></dd>
+          <dt>Сарафан</dt><dd><code>friend</code></dd>
+          <dt>Личный блог</dt><dd><code>blog</code></dd>
+        </dl>
+        <p>Метка одна на&nbsp;канал и&nbsp;не&nbsp;меняется, иначе итоги не&nbsp;сложатся.</p>
+      </article>
+      <article class="file" id="byudzhet">
+        <h3>Бюджет</h3>
+        <dl>
+          <dt>Meta Ads</dt><dd><span class="todo">[€ в месяц]</span></dd>
+          <dt>Печать флаеров</dt><dd><span class="todo">[€]</span></dd>
+        </dl>
+        <p>Оплата идёт в&nbsp;кабинетах самих площадок. Карты и&nbsp;пароли здесь не&nbsp;хранятся.</p>
+      </article>
+      <article class="file" id="itogi-kanalov">
+        <h3>Итоги по каналам</h3>
+        <p>Сколько заявок, созвонов и&nbsp;первых занятий дал каждый канал. Только числа, без имён.</p>
+        <p><span class="todo">[Появится после подключения CRM]</span></p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Школа Навара, управление</p>
+      <p><a href="../site/index.html">Сайт</a></p>
+      <p><a href="../site/kabinet.html">Кабинет ученика</a></p>
+    </div>
+  </footer>
+
+  <script src="../site/js/loader.js"></script>
+  <script src="../site/js/gold-button.js"></script>
+  <script src="../site/js/theme-switcher.js"></script>
+  <script src="../site/js/header.js"></script>
+  <script src="js/ssylka.js"></script>
+  <script src="js/roli.js"></script>
+  <script src="../site/js/glass-folder.js"></script>
+</body>
+</html>

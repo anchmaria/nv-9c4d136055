@@ -1,0 +1,1278 @@
+/* Навара — стили лендинга. Mobile-first: базовые правила для телефона, ниже — расширения для широких экранов.
+   Эстетика: светлый холодный фон с зерном (фарфор и небо), минимализм, высокий контраст текста, мягкие выпуклые блоки без серого.
+   Шрифты — локально: DejaVu Serif (лицензия Bitstream Vera, fonts/DejaVu-LICENSE.txt) и Jost (SIL OFL 1.1, fonts/Jost-OFL.txt).
+   Вторая строка главного заголовка — Liana (ParaType): нарисована контурами в img/liana-*.svg, файла шрифта на сайте нет. */
+
+
+@font-face {
+  font-family: "DejaVu Serif Web";
+  src: url("../fonts/dejavu-serif.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Jost";
+  src: url("../fonts/jost-variable.woff2") format("woff2-variations"),
+    url("../fonts/jost-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Фон — «фарфор» (тестер фона № 2), зоны «неба» у первого экрана и синих блоков (№ 5) */
+  --bg: #f4f5fa;
+  --sky: #e3e9f8;
+  --card: #fbfbfe;
+  --ink: #0f1428;
+  --ink-soft: #3f4558;
+  --gold: #a27b3a;
+  --gold-text: #7d5e2a;
+  /* Глубокий синий #082166 — основной тёмный цвет (выбор Марии: самый частый цвет её картинки) */
+  --blue: #082166;
+  --blue-lit: #1c3b92;
+  --blue-deep: #041543;
+  --blue-night: #020a22;
+  --on-blue: #f4f5fa;
+  --gold-light: #f3dc9a;
+  --header-h: 4.75rem; /* высота шапки: под неё отступы первого экрана и якорей */
+  /* Тёплый акцент: бесплатное первое занятие и важные слова (вариант выбирает Мария по тестеру акцентов) */
+  --warm: #fff1cc;
+  --line: rgba(22, 23, 27, 0.12);
+  --shade: rgba(8, 33, 102, 0.12);
+  --light: rgba(255, 255, 255, 0.85);
+  --raised: 6px 6px 18px var(--shade), -6px -6px 18px var(--light);
+  --raised-sm: 3px 3px 9px var(--shade), -3px -3px 9px var(--light);
+  --inset: inset 3px 3px 8px var(--shade), inset -3px -3px 8px var(--light);
+  --inset-sm: inset 2px 2px 4px var(--shade), inset -2px -2px 4px var(--light);
+  --serif: "DejaVu Serif Web", "DejaVu Serif", Georgia, serif;
+  --sans: "Jost", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Зерно: SVG-шум прямо в стилях, без внешних запросов */
+  /* Протяжки как на видео «Навара»: вытянутый шум, поворачивается в ::before */
+  --streaks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0025 0.07' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -0.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: var(--header-h); /* переход по меню не прячет заголовок под шапку */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  position: relative;
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+/* Зерно поверх всей страницы; клики проходят насквозь */
+body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  background: var(--grain);
+  opacity: 0.11;
+  mix-blend-mode: multiply;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 0.6em;
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.3rem, 9.4vw, 4.4rem);
+  line-height: 1.05;
+  letter-spacing: 0.06em;
+}
+
+/* Вторая строка главного заголовка — Liana, картинкой в одну строку */
+h1 .script-line {
+  display: block;
+  width: min(100%, 20rem);
+  height: auto;
+  margin: 0.35em auto 0;
+}
+
+h2 {
+  font-size: clamp(1.85rem, 5.6vw, 2.7rem);
+}
+
+h3 {
+  font-size: 1.3rem;
+}
+
+h4 {
+  font-size: 1.15rem;
+}
+
+p {
+  margin: 0 0 1em;
+  text-wrap: pretty;
+}
+
+ul,
+ol {
+  margin: 0 0 1em;
+  padding-left: 1.2em;
+}
+
+li + li {
+  margin-top: 0.5em;
+}
+
+a {
+  color: var(--ink);
+  text-decoration-color: var(--gold);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--gold-text);
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.container {
+  width: min(100% - 2.5rem, 1120px);
+  margin-inline: auto;
+}
+
+.narrow {
+  width: min(100% - 2.5rem, 760px);
+  margin-inline: auto;
+}
+
+.muted {
+  color: var(--ink-soft);
+}
+
+/* Пометки для Марии: места, где нужны данные */
+.todo {
+  padding: 0 0.3em;
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 400;
+  color: #6e5016;
+  background: #fff1cc;
+  border: 1px dashed #c9a45c;
+  border-radius: 4px;
+}
+
+.chip {
+  display: inline-block;
+  margin-bottom: 0.6rem;
+  padding: 0.1rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6e5016;
+  background: #fff1cc;
+  border: 1px dashed #c9a45c;
+  border-radius: 999px;
+}
+
+.demo-bar {
+  margin: 0;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  text-align: center;
+  background: #fff6de;
+}
+
+.eyebrow {
+  margin-bottom: 1.25rem;
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* Кнопки. .btn — раскладка (по центру, круглая), вид — золотая кнопка ниже */
+.btn {
+  justify-content: center;
+  min-height: 3.25rem;
+  font-family: var(--sans);
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* Золотая кнопка с живой обводкой — сниппет Марии (docs/references/gold-button-snippet.md).
+   По кайме перетекает золото, по поверхности бежит блик, от нажатия расходятся круги (js/gold-button.js).
+   --gold-bg — цвет внутри кнопки, подогнан под фон вокруг: фарфор, на синих блоках — глубокий синий.
+   Скругление 999px — как у остальных кнопок и вариантов выбора в форме. */
+
+/* Угол поворота золота по кайме. Объявляется через @property —
+   иначе браузер не умеет ПЛАВНО анимировать угол в conic-gradient, он бы прыгал скачками. */
+@property --gold-angle{syntax:'<angle>';initial-value:0deg;inherits:false}
+
+.btn-gold{
+  --gold-bg:var(--blue);  /* цвет ВНУТРИ кнопки: на синих блоках — глубокий синий */
+  --gold-ink:#f3e3b5;     /* цвет текста */
+
+  position:relative;display:inline-flex;align-items:center;gap:14px;
+  font-family:inherit;font-weight:600;text-transform:uppercase;
+  font-size:12px;letter-spacing:.3em;text-decoration:none;
+  padding:18px 34px;
+  border-radius:999px;            /* полностью круглая, как остальные кнопки */
+  border:1.5px solid transparent; /* сама кайма рисуется фоном ниже */
+  color:var(--gold-ink);cursor:pointer;overflow:hidden;isolation:isolate;
+
+  /* Два фона сразу: заливка до каймы + золото В кайме.
+     Это и даёт градиентную рамку, которую обычным border не нарисовать. */
+  background:
+    linear-gradient(var(--gold-bg),var(--gold-bg)) padding-box,
+    conic-gradient(from var(--gold-angle),
+      #6b4a16 0deg,#b8913c 60deg,#f7e7a3 120deg,#d4af37 190deg,
+      #8a6520 260deg,#e8cc7a 320deg,#6b4a16 360deg) border-box;
+
+  animation:goldSpin 7s linear infinite;animation-play-state:paused;
+  transform:translateZ(0);
+  transition:color .4s ease,box-shadow .4s ease,transform .15s cubic-bezier(.4,0,.2,1)}
+
+.btn-gold.gold-run{animation-play-state:running}
+@keyframes goldSpin{to{--gold-angle:360deg}}
+
+/* бегущий блик по поверхности */
+.btn-gold::before{
+  content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;z-index:1;
+  background:linear-gradient(115deg,transparent 0%,rgba(247,231,163,.28) 50%,transparent 100%);
+  transform:skewX(-18deg);pointer-events:none;
+  animation:goldSheen 6.5s cubic-bezier(.45,0,.2,1) infinite;animation-play-state:paused}
+.btn-gold.gold-run::before{animation-play-state:running}
+@keyframes goldSheen{0%{left:-60%}55%{left:130%}100%{left:130%}}
+
+.btn-gold:hover{color:#fff8e2;
+  box-shadow:0 10px 30px -8px rgba(212,175,55,.5),0 0 26px 2px rgba(212,175,55,.26)}
+.btn-gold:active{transform:translateY(1px) scale(.985)}
+.btn-gold:focus-visible{outline:2px solid #f7e7a3;outline-offset:3px}
+
+/* варианты */
+/* Светлый фон страницы: внутри — фарфор, текст — глубокий синий */
+.btn-gold--light{--gold-bg:var(--bg);--gold-ink:var(--blue-deep)}
+.btn-gold--light:hover{color:var(--ink)}
+.btn-gold--light:focus-visible{outline-color:var(--blue)}
+
+/* В белой карточке формы — цвет карточки */
+.form-card .btn-gold--light{--gold-bg:var(--card)}
+
+/* Бесплатное первое занятие — внутри тёплый акцент */
+.btn-warm,
+.btn-warm:hover{--gold-bg:var(--warm);--gold-ink:var(--blue-deep);color:var(--blue-deep)}
+.btn-warm:focus-visible{outline-color:var(--blue)}
+
+/* круги от нажатия */
+.gold-ripple{position:absolute;width:20px;height:20px;border-radius:50%;pointer-events:none;
+  transform:translate(-50%,-50%) scale(0);z-index:1;
+  background:radial-gradient(circle,rgba(255,245,210,.5) 0%,rgba(255,245,210,0) 70%);
+  animation:goldRipple .6s ease-out forwards}
+@keyframes goldRipple{to{transform:translate(-50%,-50%) scale(4);opacity:0}}
+
+@media(max-width:640px){.btn-gold{padding:16px 24px;font-size:11px;letter-spacing:.22em}}
+
+/* Маленькая кнопка в шапке */
+.btn-small{min-height:2.6rem;padding:10px 20px;font-size:11px}
+
+/* Уважаем настройку «меньше движения» в системе: гасим анимацию,
+   но кайму оставляем — иначе кнопка станет бесцветной. */
+@media(prefers-reduced-motion:reduce){
+  .btn-gold,.btn-gold::before{animation:none}
+  .gold-ripple{display:none}
+  .btn-gold{border-color:#d4af37}
+}
+
+/* Важное слово: тёплая подложка на светлом фоне, тёплый цвет на синем */
+mark {
+  padding: 0 0.15em;
+  color: inherit;
+  background: linear-gradient(transparent 55%, var(--warm) 55%);
+}
+
+/* Первый экран: белый свет сверху, внизу — небо. Заходит под шапку, чтобы свет шёл от самого верха */
+.top {
+  margin-top: calc(-1 * var(--header-h));
+  padding-top: var(--header-h);
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, #ffffff 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(var(--bg) 35%, var(--sky));
+}
+
+/* Плавные переходы между фарфором и небом */
+.sky-out {
+  background: linear-gradient(var(--sky), var(--bg));
+}
+
+.sky-in {
+  background: linear-gradient(var(--bg), var(--sky));
+}
+
+.on-sky {
+  background: var(--sky);
+}
+
+/* Шапка с матовым стеклом — сниппет Марии (docs/references/matte-glass-nav-snippet.md).
+   Шапка прилипает к верху экрана; стекло живёт на ::before, а не на самой шапке.
+   Подложка — «фарфор» 244,245,250 вместо серого из сниппета. */
+.site-header{position:sticky;top:0;z-index:60;
+  background:transparent;backdrop-filter:none} /* сама шапка — БЕЗ backdrop-filter */
+
+.site-header::before{content:'';position:absolute;left:0;right:0;top:0;
+  height:calc(100% + 34px);pointer-events:none;z-index:0;
+  opacity:1;transition:opacity .45s ease;
+  transform:translateZ(0);-webkit-transform:translateZ(0);
+  background:linear-gradient(180deg,
+    rgba(244,245,250,.15) 0%,rgba(244,245,250,.10) 55%,
+    rgba(244,245,250,.035) 82%,rgba(244,245,250,0) 100%);
+  backdrop-filter:blur(6px) saturate(140%);
+  -webkit-backdrop-filter:blur(6px) saturate(140%)}
+
+.site-header .container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: var(--header-h);
+}
+
+/* Над синими блоками текст шапки светлый (класс ставит js/header.js) */
+.site-header .logo,
+.site-header .site-nav a {
+  transition: color 0.3s ease;
+}
+
+.site-header.on-dark .logo,
+.site-header.on-dark .site-nav a {
+  color: var(--on-blue);
+}
+
+.logo {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  letter-spacing: 0;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.site-nav,
+.header-cta {
+  display: none;
+}
+
+.hero {
+  padding: 2.5rem 0 0.5rem;
+  text-align: center;
+}
+
+.lede {
+  max-width: 34em;
+  margin-inline: auto;
+  font-size: 1.125rem;
+  color: var(--ink-soft);
+}
+
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.hero-actions .btn {
+  min-width: 17rem;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+.hero {
+  position: relative;
+}
+
+.hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.hands-band {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin: 2rem auto 0;
+}
+
+.hand {
+  display: none;
+}
+
+
+/* Секции */
+.section {
+  padding: 3.25rem 0;
+}
+
+.section-lede {
+  font-size: 1.125rem;
+  color: var(--ink-soft);
+}
+
+.theses {
+  display: grid;
+  gap: 1.25rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: thesis;
+}
+
+.card,
+.theses li {
+  margin: 0;
+  padding: 1.5rem;
+  background: var(--card);
+  border-radius: 22px;
+  box-shadow: var(--raised);
+}
+
+.theses li {
+  counter-increment: thesis;
+}
+
+.theses li::before {
+  content: "0" counter(thesis);
+  display: block;
+  margin-bottom: 0.9rem;
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  letter-spacing: 0.15em;
+  color: var(--blue);
+}
+
+.theses h3 {
+  margin-bottom: 0.4rem;
+}
+
+.theses p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.statement {
+  font-family: var(--serif);
+  font-size: clamp(1.45rem, 4.4vw, 1.9rem);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.stats {
+  display: grid;
+  gap: 1rem;
+  margin: 2rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stats li {
+  margin: 0;
+  padding: 1.1rem 1.25rem;
+  background: var(--card);
+  border-radius: 18px;
+  box-shadow: var(--raised-sm);
+}
+
+.stat-value {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.9rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+/* «5 стран» ведёт на карту центров: тонкая золотая черта под цифрой */
+.stat-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.stat-link .stat-value {
+  display: inline-block;
+  margin-bottom: 0.45rem;
+  padding-bottom: 0.1rem;
+  border-bottom: 1px solid var(--gold);
+}
+
+.stat-link:hover .stat-value {
+  color: var(--gold-text);
+}
+
+/* Текст только для экранных чтецов */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Раскрывающиеся блоки */
+.accordion > details,
+.more {
+  margin-bottom: 1rem;
+  padding: 0 1.25rem;
+  background: var(--card);
+  border-radius: 20px;
+  box-shadow: var(--raised);
+}
+
+.more {
+  box-shadow: var(--raised-sm);
+}
+
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 0;
+  list-style: none;
+  cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::after {
+  content: "";
+  flex: none;
+  width: 32px;
+  height: 32px;
+  background:
+    linear-gradient(var(--ink), var(--ink)) center / 12px 1.5px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) center / 1.5px 12px no-repeat;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+
+details[open] > summary::after {
+  transform: rotate(45deg);
+}
+
+summary h3 {
+  margin: 0;
+}
+
+.more summary {
+  font-weight: 600;
+}
+
+.panel {
+  padding-bottom: 1.5rem;
+}
+
+.more > p {
+  margin: 0;
+  padding-bottom: 1.25rem;
+}
+
+/* Стоимость и ретрит */
+.pricing {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.price-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.5rem;
+  background: var(--card);
+  border-radius: 22px;
+  box-shadow: var(--raised);
+}
+
+.price-card h3 {
+  margin: 0;
+}
+
+.price-card p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.price-card .price-value {
+  font-family: var(--serif);
+  font-size: 2.1rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.price-card .btn {
+  margin-top: auto;
+}
+
+.price-card a:not(.btn) {
+  margin-top: auto;
+  font-weight: 600;
+}
+
+.price-lines {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.price-lines div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.price-lines dd {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  white-space: nowrap;
+}
+
+.price-lines small {
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+/* Бумажные волны — переход к тёмному блоку и обратно */
+.waves {
+  display: block;
+  width: 100%;
+  height: 90px;
+}
+
+/* Арка-окно для иллюстраций */
+.arch {
+  display: block;
+  object-fit: cover;
+  border-radius: 999px 999px 16px 16px;
+}
+
+.retreat-art {
+  width: 100%;
+  height: 160px;
+  margin-bottom: 0.4rem;
+}
+
+.retreat-window {
+  width: min(100%, 480px);
+  height: auto;
+  aspect-ratio: 4 / 5;
+  margin: 1.5rem auto 0;
+  box-shadow: var(--raised);
+}
+
+/* Синий «экран»: градиент, протяжки и зерно, как на видео «Навара» */
+.section-dark,
+.site-footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--on-blue);
+  background:
+    radial-gradient(ellipse 70% 55% at 25% 15%, var(--blue-lit), transparent 70%),
+    linear-gradient(170deg, var(--blue) 0%, var(--blue-deep) 100%);
+}
+
+.section-dark::before,
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  z-index: -1;
+  background: var(--streaks);
+  transform: rotate(-28deg);
+  opacity: 0.22;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.section-dark .price-card {
+  background: rgba(244, 245, 250, 0.06);
+  border: 1px solid rgba(244, 245, 250, 0.14);
+  box-shadow: none;
+}
+
+.section-dark .price-card p,
+.section-dark .price-lines small {
+  color: rgba(244, 245, 250, 0.75);
+}
+
+.section-dark .price-card .price-value,
+.section-dark a {
+  color: var(--on-blue);
+}
+
+.section-dark .price-lines div {
+  border-bottom-color: rgba(244, 245, 250, 0.16);
+}
+
+/* Секция «Записаться» синяя, формы на ней — светлые карточки */
+.section-dark .form-card {
+  color: var(--ink);
+  box-shadow: 0 18px 40px rgba(2, 10, 34, 0.35);
+}
+
+.section-dark .form-card a:not(.btn) {
+  color: var(--blue);
+}
+
+/* Ссылки на синем светлые — кнопкам возвращаем их цвет текста */
+.section-dark .btn-gold,
+.section-dark .btn-gold:hover {
+  color: var(--gold-ink);
+}
+
+.section-dark .price-card .price-free,
+.section-dark mark {
+  color: var(--warm);
+  background: none;
+}
+
+/* Люди и отзывы */
+.people,
+.reviews {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.person {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.person h3 {
+  margin: 0 0 0.2rem;
+}
+
+.person p {
+  margin: 0 0 0.4rem;
+  font-size: 0.9375rem;
+}
+
+.photo-placeholder {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 84px;
+  height: 108px;
+  padding: 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--ink-soft);
+  border-radius: 999px 999px 12px 12px;
+  box-shadow: var(--inset);
+}
+
+.review {
+  margin: 0;
+}
+
+.review blockquote {
+  margin: 0 0 0.75rem;
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+.review blockquote::before {
+  content: "«";
+}
+
+.review blockquote::after {
+  content: "»";
+}
+
+.review figcaption {
+  font-size: 0.875rem;
+}
+
+.fit {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.fit h4 {
+  margin: 0 0 0.6rem;
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.list-calm {
+  padding: 0;
+  list-style: none;
+}
+
+.list-calm li {
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.list-calm li::before {
+  content: "";
+  position: absolute;
+  top: 0.6em;
+  left: 0.1rem;
+  width: 8px;
+  height: 8px;
+  background: var(--blue);
+  border-radius: 50%;
+}
+
+.list-calm.is-not li::before {
+  background: transparent;
+  border: 1.5px solid var(--ink-soft);
+}
+
+.faq dt {
+  margin-top: 1.25rem;
+  font-weight: 600;
+}
+
+.faq dt:first-child {
+  margin-top: 0;
+}
+
+.faq dd {
+  margin: 0.3rem 0 0;
+  color: var(--ink-soft);
+}
+
+.panel-cta {
+  margin: 1.25rem 0 0;
+}
+
+/* Финал и формы */
+.final-grid,
+.final-side {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.form-card {
+  padding: 1.5rem 1.25rem;
+  background: var(--card);
+  border-radius: 24px;
+  box-shadow: var(--raised);
+}
+
+.form-card h3 {
+  margin-bottom: 0.4rem;
+}
+
+.form-card > p {
+  color: var(--ink-soft);
+}
+
+.field {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 1.2rem;
+}
+
+label,
+legend {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0 0 1.2rem;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: 0.6rem;
+  padding: 0;
+}
+
+/* Поля — слегка вдавленные */
+input[type="text"],
+input[type="email"],
+textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--bg);
+  border: 0;
+  border-radius: 12px;
+  box-shadow: var(--inset);
+}
+
+textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.field-note {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.choice label {
+  position: relative;
+  font-weight: 400;
+}
+
+.choice input {
+  position: absolute;
+  opacity: 0;
+}
+
+.choice span {
+  display: inline-block;
+  padding: 0.55rem 1.2rem;
+  background: var(--card);
+  border-radius: 999px;
+  box-shadow: var(--raised-sm);
+  cursor: pointer;
+}
+
+.choice-free span {
+  background: var(--warm);
+}
+
+.choice input:checked + span {
+  color: var(--on-blue);
+  background: var(--blue);
+  box-shadow: none;
+}
+
+.choice + .field-note {
+  margin-top: 0.6rem;
+}
+
+.choice input:focus-visible + span {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.quiz {
+  padding: 1.1rem;
+  border-radius: 16px;
+  box-shadow: var(--inset-sm);
+}
+
+.quiz legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 0.75rem;
+}
+
+.quiz legend + .field {
+  clear: both;
+}
+
+.quiz .field:last-child {
+  margin-bottom: 0;
+}
+
+.placeholder-box {
+  margin-bottom: 1.25rem;
+  padding: 1rem;
+  font-size: 0.9375rem;
+  text-align: center;
+  border: 1px dashed #c9a45c;
+  border-radius: 12px;
+}
+
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.consent input {
+  flex: none;
+  width: 1.3rem;
+  height: 1.3rem;
+  margin: 0.1rem 0 0;
+  accent-color: var(--ink);
+}
+
+.privacy-link {
+  margin: 0 0 1.4rem 2rem;
+  font-size: 0.875rem;
+}
+
+.form-status {
+  margin: 1.1rem 0 0;
+  padding: 0.85rem 1rem;
+  font-size: 0.9375rem;
+  border-radius: 12px;
+  box-shadow: var(--inset-sm);
+}
+
+.form-card .btn {
+  width: 100%;
+}
+
+/* Подвал — тоже синий «экран» (фон задан выше) */
+.site-footer {
+  padding: 2.5rem 0 8rem; /* снизу место под закреплённую кнопку */
+  font-size: 0.9375rem;
+}
+
+.site-footer a {
+  color: var(--on-blue);
+}
+
+.site-footer p {
+  margin: 0 0 0.4rem;
+}
+
+/* Закреплённая кнопка на телефоне */
+.sticky-cta {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+  background: rgba(244, 245, 250, 0.92);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.sticky-cta .btn {
+  width: 100%;
+}
+
+/* Внутренние страницы */
+.page-hero {
+  padding: 2rem 0 0.5rem;
+  text-align: center;
+}
+
+.page-hero h1 {
+  font-size: clamp(2rem, 7.6vw, 3.6rem);
+  letter-spacing: 0.03em;
+}
+
+.section-tight {
+  padding-bottom: 0;
+}
+
+.section-tight + .section {
+  padding-top: 2.5rem;
+}
+
+.facts {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+}
+
+.facts div {
+  padding: 1.1rem 1.25rem;
+  background: var(--card);
+  border-radius: 18px;
+  box-shadow: var(--raised-sm);
+}
+
+.facts dt {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-family: var(--sans);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.facts dd {
+  margin: 0.2rem 0 0;
+}
+
+.back-link {
+  margin-top: 2rem;
+}
+
+/* Широкие экраны */
+@media (min-width: 640px) {
+  .people,
+  .fit,
+  .facts {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .form-card {
+    padding: 2rem;
+  }
+}
+
+
+@media (min-width: 900px) {
+  body {
+    font-size: 1.125rem;
+  }
+
+  h1 .script-line {
+    width: min(100%, 38rem);
+  }
+
+  .site-footer {
+    padding-bottom: 2.5rem;
+  }
+
+  .site-nav {
+    display: flex;
+    gap: 1.75rem;
+  }
+
+  .site-nav a {
+    font-size: 0.9375rem;
+    text-decoration: none;
+  }
+
+  .site-nav a:hover {
+    text-decoration: underline;
+  }
+
+  .header-cta {
+    display: inline-flex;
+  }
+
+  .hero {
+    padding: 5rem 0 6rem;
+  }
+
+  .hands-band {
+    display: none;
+  }
+
+  /* Руки по краям первого экрана; правая — чуть ниже, как на фреске */
+  .hand {
+    display: block;
+    position: absolute;
+    z-index: 0;
+    width: min(24vw, 340px);
+    height: auto;
+    pointer-events: none;
+  }
+
+  .hand-left {
+    bottom: 6.5rem;
+    left: 0;
+  }
+
+  .hand-right {
+    right: 0;
+    bottom: 3.5rem;
+  }
+
+  .hero-actions {
+    flex-flow: row wrap;
+    justify-content: center;
+  }
+
+  .hero-actions .hint {
+    flex-basis: 100%;
+  }
+
+  .section {
+    padding: 5.5rem 0;
+  }
+
+  .waves {
+    height: 160px;
+  }
+
+  .theses,
+  .reviews,
+  .stats,
+  .pricing {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .final-grid {
+    grid-template-columns: 1.25fr 1fr;
+    align-items: start;
+  }
+
+  .sticky-cta {
+    display: none;
+  }
+}

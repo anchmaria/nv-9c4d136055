@@ -1,0 +1,81 @@
+/* Переписка, бронь созвона и списки файлов: общее для кабинета (kabinet.html) и панели (admin/) */
+
+.chat__log {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  max-height: 22rem;
+  margin: 0 0 1rem;
+  padding: 1rem;
+  overflow-y: auto;
+  list-style: none;
+  background: var(--bg);
+  border-radius: 18px;
+  box-shadow: var(--inset-sm);
+}
+
+.msg {
+  display: grid;
+  gap: 0.15rem;
+  justify-self: start;
+  max-width: 85%;
+  margin: 0;
+  padding: 0.65rem 1rem;
+  overflow-wrap: anywhere;
+  background: var(--card);
+  border-radius: 18px 18px 18px 6px;
+  box-shadow: var(--raised-sm);
+}
+.msg--mine { justify-self: end; color: var(--on-blue); background: var(--blue); border-radius: 18px 18px 6px 18px; box-shadow: none; }
+html[data-theme="night"] .msg--mine { background: var(--blue-lit); }
+.msg__text { white-space: pre-line; }
+.msg__at { font-size: 0.8125rem; color: var(--ink-soft); }
+.msg--mine .msg__at { color: rgba(244, 245, 250, 0.78); }
+
+/* Свободное время */
+.slots { display: grid; gap: 0.6rem; margin: 0 0 1.25rem; padding: 0; list-style: none; }
+.slots li { margin: 0; }
+.slot {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 0.85rem 1.1rem;
+  font: inherit;
+  color: var(--ink);
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  cursor: pointer;
+}
+.slot:hover { border-color: var(--gold); }
+.slot b { font-weight: 600; }
+
+.call { margin: 0 0 1.25rem; padding: 1rem 1.1rem; border: 1px solid var(--gold); border-radius: 16px; }
+.call p { margin: 0 0 0.35rem; }
+.call__when { font-size: 1.125rem; font-weight: 600; }
+
+/* Тихая кнопка: отменить, убрать */
+.quiet {
+  padding: 0.4rem 0;
+  font: inherit;
+  font-size: 0.9375rem;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 0.3em;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.filelist { margin: 0 0 1.25rem; padding: 0; list-style: none; }
+.filelist li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; margin: 0; padding: 0.7rem 0; overflow-wrap: anywhere; border-bottom: 1px solid var(--line); }
+.filelist small { color: var(--ink-soft); }
+.filelist .quiet { margin-left: auto; padding: 0; }
+
+.slot:focus-visible,
+.quiet:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+html[data-theme="night"] .slot:focus-visible,
+html[data-theme="night"] .quiet:focus-visible { outline-color: var(--gold-light); }

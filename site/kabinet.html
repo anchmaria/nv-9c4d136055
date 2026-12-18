@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Практика — Навара</title>
+  <link rel="preload" href="fonts/dejavu-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jost-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="js/theme-init.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/theme-switcher.css">
+  <link rel="stylesheet" href="css/loader.css">
+  <link rel="stylesheet" href="css/glass-folder.css">
+  <link rel="stylesheet" href="css/svyaz.css">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+</head>
+<body class="no-sticky">
+  <p class="demo-bar">Макет кабинета: входа ещё нет, личных данных здесь нет. Пометки <span class="todo">[в скобках]</span> заполним позже.</p>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html" aria-label="Школа Навара — на главную">Навара</a>
+      <div class="theme-switcher-slot" data-theme-switcher></div>
+    </div>
+  </header>
+
+  <div class="top">
+    <section class="page-hero">
+      <div class="narrow">
+        <p class="eyebrow">Кабинет ученика</p>
+        <h1>Практика</h1>
+        <p class="lede">Ближайшее занятие: суббота, 15:00 по&nbsp;Дублину <span class="todo">[дата]</span></p>
+        <p class="hero-actions"><a class="btn btn-gold btn-gold--light" href="#podklyuchitsya">Подключиться</a> <a class="btn btn-gold btn-gold--light" href="#perepiska">Написать</a></p>
+      </div>
+    </section>
+  </div>
+
+  <main>
+    <section class="section section-tight sky-out desk-section" aria-label="Папки кабинета">
+      <div class="container">
+        <!-- Папка = список ссылок. Как добавить свою — docs/references/glass-folder.md -->
+        <div class="desk">
+          <section class="folder" id="papka-segodnya" data-folder data-art="rassvet" data-words="раздел,раздела,разделов">
+            <h2 class="folder__title">Сегодня</h2>
+            <ul class="folder__files">
+              <li><a href="#nachat">Начать практику</a></li>
+              <li><a href="#taimer">Таймер</a></li>
+              <li><a href="#napominaniya">Напоминания</a></li>
+              <li><a href="#progress">Прогресс</a></li>
+            </ul>
+            <p class="folder__note">С чего начать день практики</p>
+          </section>
+          <section class="folder" id="papka-raspisanie" data-folder data-art="nebo" data-words="раздел,раздела,разделов">
+            <h2 class="folder__title">Расписание</h2>
+            <ul class="folder__files">
+              <li><a href="#blizhaishee">Ближайшее занятие</a> <small>сб, 15:00</small></li>
+              <li><a href="#podklyuchitsya">Подключиться</a> <small>видео</small></li>
+              <li><a href="#sozvon">Забронировать созвон</a> <small>видео</small></li>
+              <li><a href="#vse-zanyatiya">Все занятия</a> <small>2 в месяц</small></li>
+              <li><a href="#tradicii">Календарь традиций</a> <small>позже</small></li>
+            </ul>
+            <p class="folder__note">Занятия и подключение</p>
+          </section>
+          <section class="folder" id="papka-materialy" data-folder data-art="zoloto" data-words="раздел,раздела,разделов">
+            <h2 class="folder__title">Материалы</h2>
+            <ul class="folder__files">
+              <li><a href="#ot-prepodavatelya">От преподавателя</a> <small>файлы</small></li>
+              <li><a href="biblioteka.html">Вся библиотека</a> <small>страница</small></li>
+              <li><a href="biblioteka.html#papka-knigi-i-filmy">Фильмы и книги</a> <small>папка</small></li>
+              <li><a href="biblioteka.html#papka-urovni">Уровни практики</a> <small>папка</small></li>
+            </ul>
+            <p class="folder__note">От преподавателя и из библиотеки</p>
+          </section>
+          <section class="folder" id="papka-svyaz" data-folder data-art="farfor" data-words="раздел,раздела,разделов">
+            <h2 class="folder__title">Связь</h2>
+            <ul class="folder__files">
+              <li><a href="#perepiska">Переписка</a> <small>чат</small></li>
+              <li><a href="#kurator">Связаться с куратором</a></li>
+              <li><a href="#novosti">Новости школы</a> <small>позже</small></li>
+              <li><a href="index.html#podpiska">Рассылка</a> <small>на главной</small></li>
+            </ul>
+            <p class="folder__note">Инструктор, куратор, новости</p>
+          </section>
+          <section class="folder" id="papka-retrit" data-folder data-art="noch" data-words="раздел,раздела,разделов">
+            <h2 class="folder__title">Ретрит и Учитель</h2>
+            <ul class="folder__files">
+              <li><a href="retreat.html">Ежегодный ретрит</a> <small>страница</small></li>
+              <li><a href="retreat.html#anketa">Анкета ретрита</a> <small>страница</small></li>
+              <li><a href="#meditaciya">Личная медитация</a></li>
+              <li><a href="#uchitel">Гуру Навара</a></li>
+            </ul>
+            <p class="folder__note">Встреча раз в год, летом</p>
+          </section>
+          <section class="folder" id="papka-dannye" data-folder data-art="nebo" data-words="раздел,раздела,разделов">
+            <h2 class="folder__title">Мои данные</h2>
+            <ul class="folder__files">
+              <li><a href="#chto-hranitsya">Что хранится</a></li>
+              <li><a href="#soglasie">Согласие</a></li>
+              <li><a href="#udalit">Удалить данные</a></li>
+            </ul>
+            <p class="folder__note">Что хранится и как удалить</p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- Листы: открываются по нажатию на файл в папке -->
+    <div class="files narrow">
+      <article class="file" id="nachat">
+        <h3>Начать практику</h3>
+        <p>Практика на&nbsp;сегодня.</p>
+        <p><span class="todo">[Что показывать: решает школа]</span></p>
+        <p>Мантры и&nbsp;внутренние практики здесь не&nbsp;публикуются.</p>
+      </article>
+      <article class="file" id="taimer">
+        <h3>Таймер</h3>
+        <p>Отсчёт времени для практики.</p>
+        <dl>
+          <dt>Длительность</dt><dd><span class="todo">[Варианты, минуты]</span></dd>
+          <dt>Звук в&nbsp;конце</dt><dd><span class="todo">[Какой]</span></dd>
+        </dl>
+      </article>
+      <article class="file" id="napominaniya">
+        <h3>Напоминания</h3>
+        <p>Тихое напоминание о&nbsp;практике в&nbsp;выбранное время.</p>
+        <p><span class="todo">[Куда приходит: Telegram или e-mail]</span></p>
+      </article>
+      <article class="file" id="progress">
+        <h3>Прогресс</h3>
+        <p>Дни и&nbsp;минуты вашей практики. Без оценок и&nbsp;сравнения с&nbsp;другими.</p>
+        <p><span class="todo">[Кто видит, кроме ученика]</span></p>
+      </article>
+      <article class="file" id="blizhaishee">
+        <h3>Ближайшее занятие</h3>
+        <dl>
+          <dt>Когда</dt><dd>Суббота, 15:00 по&nbsp;Дублину <span class="todo">[дата]</span></dd>
+          <dt>Ведёт</dt><dd><span class="todo">[Инструктор]</span></dd>
+          <dt>Длится</dt><dd>Около 2&nbsp;часов</dd>
+        </dl>
+      </article>
+      <article class="file" id="podklyuchitsya">
+        <h3>Подключиться</h3>
+        <p>Ссылка на&nbsp;видеосвязь появится здесь перед началом занятия.</p>
+        <p><span class="todo">[Ссылка на видеосвязь]</span></p>
+        <p>На&nbsp;видео накладывается ваше имя, скачать запись нельзя.</p>
+      </article>
+      <article class="file" id="vse-zanyatiya">
+        <h3>Все занятия</h3>
+        <p>Два занятия в&nbsp;месяц, по&nbsp;субботам.</p>
+        <ul>
+          <li><span class="todo">[Дата]</span> — суббота, 15:00 по&nbsp;Дублину</li>
+          <li><span class="todo">[Дата]</span> — суббота, 15:00 по&nbsp;Дублину</li>
+        </ul>
+      </article>
+      <article class="file" id="tradicii">
+        <h3>Календарь традиций</h3>
+        <p><span class="todo">[Даты и описания: из материалов школы]</span></p>
+      </article>
+      <article class="file" id="perepiska">
+        <h3>Переписка</h3>
+        <p>Вопросы о&nbsp;практике, расписании и&nbsp;созвоне. Отвечают инструктор и&nbsp;куратор.</p>
+        <div data-my-chat>
+          <ul class="chat__log" tabindex="0" aria-label="Сообщения"></ul>
+          <form>
+            <div class="field">
+              <label for="p-text">Сообщение</label>
+              <textarea id="p-text" name="text" required></textarea>
+            </div>
+            <button class="btn btn-gold btn-gold--light" type="submit">Отправить</button>
+          </form>
+        </div>
+        <p class="field-note">Макет: собеседник вымышленный, переписка пропадёт, когда закроете вкладку.</p>
+      </article>
+      <article class="file" id="sozvon">
+        <h3>Забронировать созвон</h3>
+        <div data-my-call aria-live="polite"></div>
+        <p>Свободное время, по&nbsp;Дублину. Нажмите на&nbsp;удобное.</p>
+        <ul class="slots" data-my-slots></ul>
+        <p class="field-note">Макет: время условное.</p>
+      </article>
+      <article class="file" id="ot-prepodavatelya">
+        <h3>От преподавателя</h3>
+        <p>Файлы к&nbsp;занятиям.</p>
+        <ul class="filelist" data-my-files></ul>
+        <p class="field-note">Макет: файлы пока не&nbsp;открываются.</p>
+      </article>
+      <article class="file" id="kurator">
+        <h3>Связаться с куратором</h3>
+        <p>Куратор поможет с&nbsp;расписанием, созвоном и&nbsp;связью со&nbsp;школой.</p>
+        <p><span class="todo">[Telegram и e-mail куратора]</span></p>
+      </article>
+      <article class="file" id="novosti">
+        <h3>Новости школы</h3>
+        <p><span class="todo">[Новости: кто пишет и как часто]</span></p>
+      </article>
+      <article class="file" id="meditaciya">
+        <h3>Личная медитация</h3>
+        <p>После первого месяца практики Учитель даёт личную медитацию.</p>
+        <p><span class="todo">[Как это проходит: из материалов школы]</span></p>
+      </article>
+      <article class="file" id="uchitel">
+        <h3>Гуру Навара</h3>
+        <p>Подробнее об&nbsp;Учителе — на&nbsp;официальном сайте школы.</p>
+        <p><span class="todo">[Ссылка на официальный сайт]</span></p>
+      </article>
+      <article class="file" id="chto-hranitsya">
+        <h3>Что хранится</h3>
+        <ul>
+          <li>Имя</li>
+          <li>Канал связи и&nbsp;контакт</li>
+          <li>Записи на&nbsp;занятия</li>
+          <li>Дни и&nbsp;минуты практики, если вы их отмечаете</li>
+          <li>Переписка с&nbsp;преподавателем и&nbsp;куратором</li>
+        </ul>
+        <p>Переписка и&nbsp;записи хранятся в&nbsp;сервисе школы для сообщений, не&nbsp;на&nbsp;сайте. <span class="todo">[Сервис, страна хранения и&nbsp;срок: уточнить у Марии]</span></p>
+      </article>
+      <article class="file" id="soglasie">
+        <h3>Согласие</h3>
+        <p><span class="todo">[Текст согласия: уточнить у Марии]</span></p>
+      </article>
+      <article class="file" id="udalit">
+        <h3>Удалить данные</h3>
+        <p>Попросить об&nbsp;удалении можно в&nbsp;любой момент, причину объяснять не&nbsp;нужно.</p>
+        <p><span class="todo">[Куда писать и за сколько дней удалим]</span></p>
+      </article>
+    </div>
+
+    <section class="section">
+      <div class="narrow" style="text-align: center">
+        <p class="back-link"><a href="index.html">← На сайт школы</a></p>
+      </div>
+    </section>
+  </main>
+
+  <img class="waves waves-footer" src="img/waves-down.svg" alt="" width="1440" height="200" aria-hidden="true">
+  <footer class="site-footer">
+    <div class="container">
+      <p>Школа Навара</p>
+      <p>Контакты <span class="todo">[уточнить у Марии]</span></p>
+      <p><a href="biblioteka.html">Библиотека</a></p>
+      <p><a href="karta.html">Центры школы</a></p>
+      <p><a href="podderzhka.html">Поддержка</a></p>
+      <p><a href="privacy.html">Политика конфиденциальности</a></p>
+    </div>
+  </footer>
+
+  <script src="js/loader.js"></script>
+  <script src="js/gold-button.js"></script>
+  <script src="js/theme-switcher.js"></script>
+  <script src="js/header.js"></script>
+  <script src="js/demo-svyaz.js"></script>
+  <script src="js/kabinet.js"></script>
+  <script src="js/glass-folder.js"></script>
+</body>
+</html>

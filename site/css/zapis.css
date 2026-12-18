@@ -1,0 +1,42 @@
+/* Запись на бесплатное первое занятие: слева — что будет, справа — форма.
+   Основа — Book a Demo с 21st.dev, переписана без React и Tailwind (docs/references/book-a-demo.md). */
+
+.booking {
+  border-block: 1px solid var(--line);
+}
+
+.booking__grid { display: grid; }
+
+.booking__info,
+.booking__next { padding: 2rem 0; }
+
+.booking__lede { font-size: 1.25rem; }
+
+.checks {
+  display: grid;
+  gap: 1.1rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.checks li { display: grid; grid-template-columns: 1.5rem 1fr; gap: 0.75rem; align-items: start; margin: 0; }
+.checks svg { width: 1.5rem; height: 1.5rem; margin-top: 0.1rem; fill: none; stroke: var(--gold); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+.booking__next h2 { font-size: clamp(1.5rem, 4.4vw, 2rem); }
+.booking__next .arch { width: 100%; height: auto; margin-top: 1.75rem; }
+
+.booking__form { padding: 2rem 0; border-top: 1px solid var(--line); }
+.booking__form .btn { width: 100%; }
+
+.booking-page .site-footer { padding-bottom: 2.5rem; } /* закреплённой кнопки здесь нет: форма и есть запись */
+
+/* На телефоне: что будет → форма → что дальше. На широком экране форма справа, между колонками тонкая линия */
+@media (max-width: 899px) {
+  .booking__next { border-top: 1px solid var(--line); }
+}
+@media (min-width: 900px) {
+  .booking__grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; border-inline: 1px solid var(--line); }
+  .booking__info { padding: 4.5rem 4.5rem 0; }
+  .booking__next { grid-column: 1; padding: 3.5rem 4.5rem 4.5rem; }
+  .booking__form { grid-column: 2; grid-row: 1 / span 2; padding: 4.5rem; border-top: 0; border-left: 1px solid var(--line); }
+}

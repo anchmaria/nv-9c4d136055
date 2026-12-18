@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Поддержка — Навара</title>
+  <link rel="preload" href="fonts/dejavu-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jost-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="js/theme-init.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/theme-switcher.css">
+  <link rel="stylesheet" href="css/loader.css">
+  <link rel="stylesheet" href="css/glass-folder.css">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+</head>
+<body class="no-sticky">
+  <p class="demo-bar">Демо-версия: форма ничего не отправляет. Пометки <span class="todo">[уточнить у Марии]</span> — где нужны данные.</p>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html" aria-label="Школа Навара — на главную">Навара</a>
+      <div class="theme-switcher-slot" data-theme-switcher></div>
+      <a class="btn btn-gold btn-gold--light btn-small header-cta" href="index.html#zapis">Записаться на созвон</a>
+    </div>
+  </header>
+
+  <div class="top">
+    <section class="page-hero">
+      <div class="narrow">
+        <p class="eyebrow">Школа Навара</p>
+        <h1>Поддержка</h1>
+        <p class="lede">Задайте вопрос или расскажите, что не&nbsp;работает на&nbsp;сайте.</p>
+      </div>
+    </section>
+  </div>
+
+  <main>
+    <section class="section sky-out" aria-label="Форма обращения">
+      <div class="narrow">
+        <form class="form-card" data-demo data-support method="post" aria-label="Обращение">
+          <fieldset>
+            <legend>О&nbsp;чём вы пишете</legend>
+            <div class="choice">
+              <label><input type="radio" name="topic" value="vopros" checked><span>Вопрос</span></label>
+              <label><input type="radio" name="topic" value="problema"><span>Проблема на&nbsp;сайте</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="s-text">Сообщение</label>
+            <textarea id="s-text" name="question" required></textarea>
+            <p class="field-note" data-hint hidden>Напишите, на&nbsp;какой странице и&nbsp;что вы нажали.</p>
+          </div>
+
+          <div class="field">
+            <label for="s-name">Имя</label>
+            <input type="text" id="s-name" name="name" autocomplete="given-name" required>
+          </div>
+
+          <fieldset>
+            <legend>Куда ответить</legend>
+            <div class="choice">
+              <label><input type="radio" name="contact_method" value="telegram" checked><span>Telegram</span></label>
+              <label><input type="radio" name="contact_method" value="email"><span>E-mail</span></label>
+            </div>
+            <p class="field-note">Из&nbsp;России надёжнее e-mail.</p>
+          </fieldset>
+
+          <div class="field">
+            <label for="s-contact">Ник в&nbsp;Telegram или e-mail</label>
+            <input type="text" id="s-contact" name="contact" autocomplete="off" required>
+          </div>
+
+          <label class="consent"><input type="checkbox" name="consent" required><span><span class="todo">[текст согласия — уточнить у Марии]</span></span></label>
+          <p class="privacy-link"><a href="privacy.html">Политика конфиденциальности</a></p>
+
+          <button class="btn btn-gold btn-gold--light" type="submit">Отправить</button>
+          <p class="form-status" role="status" hidden>Демо-версия: сообщение никуда не&nbsp;отправлено. Его видно только в&nbsp;панели, открытой в&nbsp;соседней вкладке.</p>
+        </form>
+        <p class="back-link"><a href="index.html">← На главную</a></p>
+      </div>
+    </section>
+  </main>
+
+  <img class="waves waves-footer" src="img/waves-down.svg" alt="" width="1440" height="200" aria-hidden="true">
+  <footer class="site-footer">
+    <div class="container">
+      <p>Школа Навара</p>
+      <p>Контакты <span class="todo">[уточнить у Марии]</span></p>
+      <p><a href="biblioteka.html">Библиотека</a></p>
+      <p><a href="karta.html">Центры школы</a></p>
+      <p><a href="podderzhka.html" aria-current="page">Поддержка</a></p>
+      <p><a href="privacy.html">Политика конфиденциальности</a></p>
+    </div>
+  </footer>
+
+  <script src="js/loader.js"></script>
+  <script src="js/utm-links.js"></script>
+  <script src="js/demo-svyaz.js"></script>
+  <script src="js/podderzhka.js"></script>
+  <script src="js/forms.js"></script>
+  <script src="js/gold-button.js"></script>
+  <script src="js/theme-switcher.js"></script>
+  <script src="js/header.js"></script>
+</body>
+</html>

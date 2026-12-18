@@ -1,0 +1,203 @@
+/* Лоадер «Снежный шар» — показывается при любом ожидании: загрузка страницы,
+   части страницы (карта, календарь, видеосвязь), отправка формы.
+   Разметка .pl совпадает с React-компонентом snow-ball-loading-spinner.tsx
+   (docs/references/snowball-loader.md), так что эти стили подходят и для будущего React.
+   Размер задаётся через --pl-size (1em шара): 6px ≈ 96px, 3px ≈ 48px.
+   Цвета — из палитры сайта: фарфор, небо, глубокий синий, золото. */
+
+.pl {
+  --pl-track: rgba(227, 233, 248, 0.9);       /* --sky */
+  --pl-edge: rgba(162, 123, 58, 0.45);        /* --gold, тонкая кайма дорожки */
+  --pl-trail: rgba(255, 255, 255, 0.95);      /* снежный след за шаром */
+  --pl-ball: #fbfbfe;                          /* --card */
+  --pl-shade: rgba(8, 33, 102, 0.28);          /* тень с синим оттенком */
+  --pl-speck: rgba(8, 33, 102, 0.1);
+  --pl-dur: 2s;
+
+  position: relative;
+  flex: none;
+  width: 16em;
+  height: 16em;
+  font-size: var(--pl-size, 6px);
+}
+
+/* На синем фоне: дорожка прозрачная, след и шар светятся */
+.pl--on-blue {
+  --pl-track: rgba(244, 245, 250, 0.07);
+  --pl-edge: rgba(243, 220, 154, 0.4);         /* --gold-light */
+  --pl-shade: rgba(2, 10, 34, 0.55);
+}
+
+.pl--small { --pl-size: 3px; }
+
+.pl__outer-ring,
+.pl__inner-ring,
+.pl__track-cover {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+/* Дорожка: кольцо между радиусами 5.1em и 7.9em */
+.pl__outer-ring {
+  background: var(--pl-track);
+  box-shadow: 0 0 0 0.12em var(--pl-edge), inset 0 0.3em 0.6em var(--pl-shade);
+  -webkit-mask: radial-gradient(circle, transparent 5.1em, #000 5.15em);
+  mask: radial-gradient(circle, transparent 5.1em, #000 5.15em);
+}
+
+.pl__inner-ring {
+  inset: 2.9em;
+  box-shadow: 0 0 0 0.12em var(--pl-edge), 0 0.2em 0.5em var(--pl-shade);
+}
+
+/* Снежный след: светлая дуга позади шара, крутится вместе с ним */
+.pl__track-cover {
+  background: conic-gradient(transparent 0deg 240deg, var(--pl-trail) 358deg, transparent 360deg);
+  -webkit-mask: radial-gradient(circle, transparent 5.15em, #000 5.2em 7.85em, transparent 7.9em);
+  mask: radial-gradient(circle, transparent 5.15em, #000 5.2em 7.85em, transparent 7.9em);
+  opacity: 0.85;
+  animation: trackCover var(--pl-dur) linear infinite;
+}
+
+/* Шар катится по кругу и чуть «подпрыгивает» к центру */
+.pl__ball {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2.5em;
+  height: 2.5em;
+  margin: -1.25em;
+  animation: ball var(--pl-dur) linear infinite;
+}
+
+.pl__ball > div {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+/* Фактура снега: полоса крапинок уезжает вбок — шар будто вращается */
+.pl__ball-texture {
+  overflow: hidden;
+  background: var(--pl-ball);
+}
+.pl__ball-texture::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 200%;
+  height: 100%;
+  background:
+    radial-gradient(circle at 20% 30%, var(--pl-speck) 0.12em, transparent 0.16em),
+    radial-gradient(circle at 65% 70%, var(--pl-speck) 0.1em, transparent 0.14em),
+    radial-gradient(circle at 40% 80%, var(--pl-speck) 0.08em, transparent 0.12em),
+    radial-gradient(circle at 85% 25%, var(--pl-speck) 0.1em, transparent 0.14em);
+  background-size: 1.25em 1.25em;
+  animation: ballTexture calc(var(--pl-dur) / 4) linear infinite;
+}
+
+/* Внешняя тень всегда снизу: крутится против шара */
+.pl__ball-outer-shadow {
+  box-shadow: 0 0.45em 0.6em var(--pl-shade);
+  animation: ballOuterShadow var(--pl-dur) linear infinite;
+}
+
+/* Свет всегда сверху слева */
+.pl__ball-inner-shadow {
+  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.95), transparent 45%);
+  box-shadow: inset -0.3em -0.35em 0.5em var(--pl-shade);
+  animation: ballInnerShadow var(--pl-dur) linear infinite;
+}
+
+.pl__ball-side-shadows {
+  box-shadow: inset 0.1em 0 0.2em rgba(8, 33, 102, 0.08), inset -0.1em 0 0.2em rgba(8, 33, 102, 0.08);
+}
+
+@keyframes ball {
+  from { transform: rotate(0) translateY(-6.5em); }
+  50% { transform: rotate(180deg) translateY(-6em); }
+  to { transform: rotate(360deg) translateY(-6.5em); }
+}
+@keyframes ballInnerShadow {
+  from { transform: rotate(0); }
+  to { transform: rotate(-360deg); }
+}
+@keyframes ballOuterShadow {
+  from { transform: rotate(20deg); }
+  to { transform: rotate(-340deg); }
+}
+@keyframes ballTexture {
+  from { transform: translateX(0); }
+  to { transform: translateX(50%); }
+}
+@keyframes trackCover {
+  from { transform: rotate(0); }
+  to { transform: rotate(360deg); }
+}
+
+/* Кто просит меньше движения — шар катится медленно, без мельтешения фактуры */
+@media (prefers-reduced-motion: reduce) {
+  .pl { --pl-dur: 6s; }
+  .pl__ball-texture::before { animation: none; }
+}
+
+/* ----- Где показывается ----- */
+
+/* Подпись под шаром */
+.loader-text {
+  margin: 1.25rem 0 0;
+  font-family: var(--sans, sans-serif);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft, #3f4558);
+}
+
+/* Вся страница: фарфор с зерном, плавно исчезает */
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg, #f4f5fa);
+  transition: opacity 0.5s ease, visibility 0.5s;
+}
+.page-loader::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--grain);
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+/* Часть страницы или форма: полупрозрачная вуаль поверх блока */
+.wait-host { position: relative; }
+.wait-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: inherit;
+  background: rgba(244, 245, 250, 0.82);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  transition: opacity 0.35s ease, visibility 0.35s;
+}
+.wait-overlay--on-blue { background: rgba(4, 21, 67, 0.7); }
+.wait-overlay--on-blue .loader-text { color: rgba(244, 245, 250, 0.75); }
+
+.page-loader.is-hidden,
+.wait-overlay.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}

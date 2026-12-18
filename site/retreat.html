@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Ежегодный ретрит с Учителем — Навара</title>
+  <link rel="preload" href="fonts/dejavu-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jost-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="js/theme-init.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/theme-switcher.css">
+  <link rel="stylesheet" href="css/loader.css">
+  <link rel="stylesheet" href="css/card-3d.css">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <p class="demo-bar">Демо-версия: формы ничего не отправляют. Пометки <span class="todo">[уточнить у Марии]</span> — где нужны данные.</p>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html" aria-label="Школа Навара — на главную">Навара</a>
+      <div class="theme-switcher-slot" data-theme-switcher></div>
+      <a class="btn btn-gold btn-gold--light btn-small header-cta" href="index.html#zapis">Записаться на созвон</a>
+    </div>
+  </header>
+
+  <div class="top">
+
+    <section class="page-hero">
+      <div class="narrow">
+        <p class="eyebrow">Школа Навара</p>
+        <h1>Ежегодный ретрит с&nbsp;Учителем</h1>
+        <p class="lede">Раз в год, летом, в Карпатах. Встреча с Учителем вживую.</p>
+        <img class="arch retreat-window" src="img/mountains.svg" alt="" width="1200" height="800">
+      </div>
+    </section>
+  </div>
+
+  <main>
+    <section class="section section-tight" id="kak-prohodit">
+      <div class="narrow">
+        <dl class="facts">
+          <div>
+            <dt>Когда</dt>
+            <dd>Летом. Даты и цена — весной 2027.</dd>
+          </div>
+          <div>
+            <dt>Где</dt>
+            <dd>В Карпатах, в горах среди хвойного леса. Место <span class="todo">[уточнить у Марии]</span></dd>
+          </div>
+          <div>
+            <dt>Как проходит</dt>
+            <dd>Несколько дней вместе: утром хатха-йога и цигун, днём уроки, вечером медитация.</dd>
+          </div>
+          <div>
+            <dt>Кому</dt>
+            <dd>Некоторые практики на ретрите дают даже новичкам.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 3D-карточка ретрита (css/card-3d.css, js/card-3d.js). Всё в квадратных скобках заполняет Мария. -->
+    <section class="section section-tight" aria-label="Ретрит 2027">
+      <div class="card3d-stage">
+        <div class="card3d" data-card3d>
+          <div class="card3d__panel">
+            <img class="card3d__img" src="img/mountains.svg" alt="" width="1200" height="800">
+            <div class="card3d__shade"></div>
+            <div class="card3d__head">
+              <div>
+                <h2 class="card3d__title">Ретрит в&nbsp;Карпатах</h2>
+                <p class="card3d__sub">Лето 2027 · <span class="todo">[Даты]</span></p>
+              </div>
+              <a class="card3d__link" href="#kak-prohodit" aria-label="Как проходит ретрит">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+              </a>
+            </div>
+            <div class="card3d__foot">
+              <p class="card3d__note">Место <span class="todo">[уточнить у Марии]</span>. Даты и цена — весной 2027.</p>
+              <a class="btn btn-gold" href="#anketa">Оставить анкету</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="anketa">
+      <div class="narrow">
+        <form class="form-card" data-demo method="post" aria-labelledby="anketa-title">
+          <h2 id="anketa-title">Анкета на ретрит</h2>
+          <p>Это анкета предварительного интереса. Принимаем круглый год.</p>
+
+          <div class="field">
+            <label for="r-name">Имя</label>
+            <input type="text" id="r-name" name="name" autocomplete="given-name" required>
+          </div>
+
+          <fieldset>
+            <legend>Как с вами связаться</legend>
+            <div class="choice">
+              <label><input type="radio" name="contact_method" value="telegram" checked><span>Telegram</span></label>
+              <label><input type="radio" name="contact_method" value="email"><span>E-mail</span></label>
+            </div>
+            <p class="field-note">Из России надёжнее e-mail.</p>
+          </fieldset>
+
+          <div class="field">
+            <label for="r-contact">Ник в Telegram или e-mail</label>
+            <input type="text" id="r-contact" name="contact" autocomplete="off" required>
+          </div>
+
+          <fieldset class="quiz">
+            <legend>Вопросы анкеты <span class="todo">[уточнить у Марии]</span></legend>
+            <div class="field">
+              <label for="r-q1">Вопрос 1 <span class="todo">[уточнить у Марии]</span></label>
+              <textarea id="r-q1" name="retreat_q1"></textarea>
+            </div>
+            <div class="field">
+              <label for="r-q2">Вопрос 2 <span class="todo">[уточнить у Марии]</span></label>
+              <textarea id="r-q2" name="retreat_q2"></textarea>
+            </div>
+          </fieldset>
+
+          <input type="hidden" name="utm_source">
+          <input type="hidden" name="utm_medium">
+          <input type="hidden" name="utm_campaign">
+          <input type="hidden" name="utm_content">
+          <input type="hidden" name="utm_term">
+
+          <label class="consent"><input type="checkbox" name="consent" required><span><span class="todo">[текст согласия — уточнить у Марии]</span></span></label>
+          <p class="privacy-link"><a href="privacy.html">Политика конфиденциальности</a></p>
+
+          <button class="btn btn-gold btn-gold--light" type="submit">Отправить анкету</button>
+          <p class="form-status" role="status" hidden>Демо-версия: анкета не отправлена, CRM ещё не подключена.</p>
+        </form>
+
+        <p class="back-link"><a href="index.html">← На главную</a></p>
+      </div>
+    </section>
+  </main>
+
+  <img class="waves waves-footer" src="img/waves-down.svg" alt="" width="1440" height="200" aria-hidden="true">
+  <footer class="site-footer">
+    <div class="container">
+      <p>Школа Навара</p>
+      <p>Контакты <span class="todo">[уточнить у Марии]</span></p>
+      <p><a href="biblioteka.html">Библиотека</a></p>
+      <p><a href="karta.html">Центры школы</a></p>
+      <p><a href="podderzhka.html">Поддержка</a></p>
+      <p><a href="privacy.html">Политика конфиденциальности</a></p>
+    </div>
+  </footer>
+
+  <div class="sticky-cta">
+    <a class="btn btn-gold btn-gold--light" href="index.html#zapis">Записаться на созвон</a>
+  </div>
+
+  <script src="js/loader.js"></script>
+  <script src="js/utm-links.js"></script>
+  <script src="js/forms.js"></script>
+  <script src="js/gold-button.js"></script>
+  <script src="js/theme-switcher.js"></script>
+  <script src="js/header.js"></script>
+  <script src="js/card-3d.js"></script>
+</body>
+</html>

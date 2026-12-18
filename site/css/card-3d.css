@@ -1,0 +1,111 @@
+/* 3D-карточка: наклон за мышью (основа — InteractiveTravelCard с 21st.dev, переписан без React и framer-motion).
+   Разметка — в retreat.html, движение — js/card-3d.js. На телефоне и при «меньше движения» карточка не наклоняется. */
+
+.card3d-stage {
+  display: flex;
+  justify-content: center;
+  perspective: 1000px;
+}
+
+.card3d {
+  position: relative;
+  width: min(100%, 21rem);
+  height: 27rem;
+  border-radius: 28px;
+  border: 1px solid rgba(162, 123, 58, 0.3);
+  background: var(--card);
+  box-shadow: var(--raised);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.card3d__panel {
+  position: absolute;
+  inset: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.1rem;
+  border-radius: 20px;
+  color: var(--on-blue);
+  transform: translateZ(50px);
+  transform-style: preserve-3d;
+  box-shadow: 0 14px 30px var(--shade);
+  isolation: isolate;
+}
+
+.card3d__img,
+.card3d__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+/* Затемнение сверху и снизу — чтобы текст читался поверх картинки */
+.card3d__shade {
+  background: linear-gradient(180deg, rgba(4, 21, 67, 0.78) 0%, rgba(4, 21, 67, 0.25) 30%, rgba(4, 21, 67, 0) 45%, rgba(4, 21, 67, 0) 52%, rgba(4, 21, 67, 0.78) 100%);
+}
+
+.card3d__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.card3d__title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.6rem;
+  line-height: 1.2;
+  transform: translateZ(50px);
+}
+
+.card3d__sub {
+  margin: 0.3rem 0 0;
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  color: rgba(244, 245, 250, 0.85);
+  transform: translateZ(40px);
+}
+
+/* Круглая стеклянная ссылка со стрелкой (иконка arrow-up-right из lucide, лицензия ISC) */
+.card3d .card3d__link {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  color: var(--on-blue);
+  background: rgba(244, 245, 250, 0.18);
+  border: 1px solid rgba(244, 245, 250, 0.35);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transform: translateZ(60px);
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+.card3d .card3d__link:hover { background: rgba(244, 245, 250, 0.3); transform: translateZ(60px) scale(1.08) rotate(2.5deg); }
+.card3d__link svg { width: 1.2rem; height: 1.2rem; }
+
+.card3d__foot { transform: translateZ(40px); }
+.card3d__foot .todo { font-size: 0.75rem; }
+.card3d__note {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: rgba(244, 245, 250, 0.9);
+}
+/* Золотая кнопка на тёмной картинке: внутри — глубокий синий */
+.card3d .btn {
+  --gold-bg: var(--blue-deep);
+  width: 100%;
+  margin: 0;
+  min-height: 2.9rem;
+  font-size: 0.6875rem;
+}

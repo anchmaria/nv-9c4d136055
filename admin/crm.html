@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>CRM — управление, Навара</title>
+  <link rel="preload" href="../site/fonts/dejavu-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../site/fonts/jost-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="../site/js/theme-init.js"></script>
+  <link rel="stylesheet" href="../site/css/style.css">
+  <link rel="stylesheet" href="../site/css/theme-switcher.css">
+  <link rel="stylesheet" href="../site/css/loader.css">
+  <link rel="stylesheet" href="../site/css/glass-folder.css">
+  <link rel="stylesheet" href="../site/css/svyaz.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="icon" href="../site/img/favicon.svg" type="image/svg+xml">
+</head>
+<body class="admin no-sticky" data-section="crm">
+  <p class="demo-bar">Макет панели: входа и&nbsp;данных людей здесь нет. На&nbsp;сайт она не&nbsp;публикуется.</p>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html" aria-label="Навара, управление: обзор">Навара</a>
+      <div class="side">
+        <nav class="side__nav" aria-label="Разделы панели">
+          <a href="index.html" data-section="obzor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h6v6h-6zM13.5 4.5h6v6h-6zM4.5 13.5h6v6h-6zM13.5 13.5h6v6h-6z"/></svg>Обзор</a>
+          <a href="kalendar.html" data-section="kalendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16v13H4zM4 10.5h16M8.5 4v4M15.5 4v4"/></svg>Календарь</a>
+          <a href="soobshcheniya.html" data-section="soobshcheniya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11H11l-4.5 3.5v-3.5H4zM8 9.5h8M8 12.5h5"/></svg>Переписка</a>
+          <a href="podderzhka.html" data-section="podderzhka"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM9.8 9.8a2.3 2.3 0 1 1 3.3 2.1c-.8.4-1.1.8-1.1 1.6M12 16.2v.1"/></svg>Поддержка</a>
+          <a href="materialy.html" data-section="materialy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 18.5v-12h6l2 2.5h9v9.5z"/></svg>Материалы</a>
+          <a href="analitika.html" data-section="analitika"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6.5 16.5v-5M12 16.5V5M17.5 16.5V9"/></svg>Аналитика</a>
+          <a href="reklama.html" data-section="reklama"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l8 4.5v-13L7 10zM18 9.5a4 4 0 0 1 0 5"/></svg>Реклама</a>
+          <a href="crm.html" data-section="crm" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.2 3.2 0 1 0 0-6.4A3.2 3.2 0 0 0 9 11zM3 19.5c0-3.5 2.6-5.5 6-5.5s6 2 6 5.5M16 5a3 3 0 0 1 0 5.8M17.5 14.4c2.2.6 3.5 2.4 3.5 5.1"/></svg>CRM</a>
+          <a href="dostup.html" data-section="dostup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3M12 14.5v2"/></svg>Доступ</a>
+        </nav>
+        <div class="side__role">
+          <label for="rol">Посмотреть как</label>
+          <select id="rol"><option value="admin">Администратор</option><option value="kurator">Куратор</option><option value="instruktor">Инструктор</option><option value="reklama">Помощник по&nbsp;рекламе</option></select>
+        </div>
+      </div>
+      <div class="theme-switcher-slot" data-theme-switcher></div>
+    </div>
+  </header>
+
+  <div class="top">
+    <section class="page-hero">
+      <div class="narrow">
+        <h1>CRM</h1>
+        <p class="lede">Сами данные живут в&nbsp;бот-платформе. Здесь — порядок и&nbsp;быстрый вход в&nbsp;неё.</p>
+        <p class="hero-note"><span class="todo">[Ссылка на CRM в бот-платформе]</span></p>
+      </div>
+    </section>
+  </div>
+
+  <main>
+    <section class="section sky-out desk-section" aria-label="Папки">
+      <div class="container">
+        <!-- Папка = список ссылок. Как добавить свою — docs/references/glass-folder.md -->
+        <div class="desk">
+          <section class="folder" id="papka-put" data-folder data-art="nebo" data-words="этап,этапа,этапов">
+            <h2 class="folder__title">Путь ученика</h2>
+            <ul class="folder__files">
+              <li><a href="#zayavka">Заявка</a> <small>1</small></li>
+              <li><a href="#sozvon">Созвон</a> <small>2</small></li>
+              <li><a href="#pervoe-zanyatie">Первое занятие</a> <small>3</small></li>
+              <li><a href="#mesyac">Месяц</a> <small>4</small></li>
+              <li><a href="#anketa-retrita">Анкета ретрита</a> <small>5</small></li>
+            </ul>
+            <p class="folder__note">От заявки до ретрита</p>
+          </section>
+          <section class="folder" id="papka-soobshcheniya" data-folder data-art="farfor" data-words="раздел,раздела,разделов">
+            <h2 class="folder__title">Сообщения</h2>
+            <ul class="folder__files">
+              <li><a href="soobshcheniya.html">Переписка с учениками</a> <small>раздел</small></li>
+              <li><a href="podderzhka.html">Вопросы с сайта</a> <small>раздел</small></li>
+              <li><a href="#podpiska-novosti">Подписка на новости</a> <small>с сайта</small></li>
+            </ul>
+            <p class="folder__note">Вопросы и подписка</p>
+          </section>
+          <section class="folder" id="papka-kartochka" data-folder data-art="zoloto" data-words="раздел,раздела,разделов">
+            <h2 class="folder__title">Карточка человека</h2>
+            <ul class="folder__files">
+              <li><a href="#chto-v-kartochke">Что в карточке</a></li>
+              <li><a href="#primer">Пример</a> <small>вымышленный</small></li>
+              <li><a href="#ne-zapisyvaem">Чего не записываем</a></li>
+            </ul>
+            <p class="folder__note">Что знаем и чего не спрашиваем</p>
+          </section>
+          <section class="folder" id="papka-zanyatiya" data-folder data-art="rassvet" data-words="раздел,раздела,разделов">
+            <h2 class="folder__title">Занятия</h2>
+            <ul class="folder__files">
+              <li><a href="kalendar.html">Расписание</a> <small>календарь</small></li>
+              <li><a href="#gruppa">Группа</a></li>
+              <li><a href="#list-ozhidaniya">Лист ожидания</a> <small>позже</small></li>
+            </ul>
+            <p class="folder__note">Даты и группы</p>
+          </section>
+          <section class="folder" id="papka-dannye" data-folder data-art="noch" data-words="раздел,раздела,разделов">
+            <h2 class="folder__title">Данные людей</h2>
+            <ul class="folder__files">
+              <li><a href="#soglasiya">Согласия</a></li>
+              <li><a href="#udalenie">Удалить по просьбе</a></li>
+              <li><a href="#gde-hranitsya">Где и сколько хранится</a></li>
+            </ul>
+            <p class="folder__note">Согласие, удаление, хранение</p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- Листы: открываются по нажатию на файл в папке -->
+    <div class="files narrow">
+      <article class="file" id="zayavka">
+        <h3>Заявка</h3>
+        <p>Человек оставил имя и&nbsp;контакт на&nbsp;сайте.</p>
+        <dl>
+          <dt>Дальше</dt><dd>Написать и&nbsp;подтвердить время созвона</dd>
+          <dt>Люди</dt><dd><span class="todo">[Список из CRM]</span></dd>
+        </dl>
+      </article>
+      <article class="file" id="sozvon">
+        <h3>Созвон</h3>
+        <p>Бесплатный разговор с&nbsp;куратором. Время выбрано в&nbsp;календаре.</p>
+        <dl>
+          <dt>Дальше</dt><dd>Записать удобное время для занятий</dd>
+          <dt>Люди</dt><dd><span class="todo">[Список из CRM]</span></dd>
+        </dl>
+      </article>
+      <article class="file" id="pervoe-zanyatie">
+        <h3>Первое занятие</h3>
+        <p>Бесплатно, 2,5–3&nbsp;часа. Дата — после набора группы.</p>
+        <dl>
+          <dt>Дальше</dt><dd>Спросить, хочет&nbsp;ли человек продолжать</dd>
+          <dt>Люди</dt><dd><span class="todo">[Список из CRM]</span></dd>
+        </dl>
+      </article>
+      <article class="file" id="mesyac">
+        <h3>Месяц</h3>
+        <p>Регулярные занятия. После первого месяца — личная медитация от&nbsp;Учителя.</p>
+        <dl>
+          <dt>Дальше</dt><dd>Договориться о&nbsp;личной медитации</dd>
+          <dt>Люди</dt><dd><span class="todo">[Список из CRM]</span></dd>
+        </dl>
+      </article>
+      <article class="file" id="anketa-retrita">
+        <h3>Анкета ретрита</h3>
+        <p>Предварительный интерес к&nbsp;ретриту летом.</p>
+        <dl>
+          <dt>Дальше</dt><dd>Сообщить даты и&nbsp;цену весной 2027</dd>
+          <dt>Люди</dt><dd><span class="todo">[Список из CRM]</span></dd>
+        </dl>
+      </article>
+      <article class="file" id="podpiska-novosti">
+        <h3>Подписка на новости</h3>
+        <p>Кто хочет просто следить за&nbsp;школой.</p>
+        <p><span class="todo">[Telegram-канал или рассылка]</span></p>
+      </article>
+      <article class="file" id="chto-v-kartochke">
+        <h3>Что в карточке</h3>
+        <ul>
+          <li>Имя, канал связи, контакт</li>
+          <li>Откуда пришёл человек: метка канала</li>
+          <li>Ответы мини-анкеты</li>
+          <li>Бронь: созвон или первое занятие</li>
+          <li>Этап пути</li>
+        </ul>
+      </article>
+      <article class="file" id="primer">
+        <h3>Пример</h3>
+        <p>Это выдуманный человек, только чтобы показать вид.</p>
+        <dl>
+          <dt>Имя</dt><dd>Анна Примерова</dd>
+          <dt>Связь</dt><dd>Telegram, <span class="todo">[контакт]</span></dd>
+          <dt>Откуда</dt><dd>Telegram-чаты</dd>
+          <dt>Бронь</dt><dd>Созвон, <span class="todo">[дата и время]</span></dd>
+          <dt>Этап</dt><dd>Заявка</dd>
+        </dl>
+      </article>
+      <article class="file" id="ne-zapisyvaem">
+        <h3>Чего не записываем</h3>
+        <p>Вера, здоровье, психическое состояние, употребление веществ. По&nbsp;закону ЕС о&nbsp;данных (GDPR) это особые сведения.</p>
+        <p>Если человек рассказал сам, в&nbsp;карточку это не&nbsp;вносим.</p>
+      </article>
+      <article class="file" id="gruppa">
+        <h3>Группа</h3>
+        <p>Четыре занятия в&nbsp;месяц — когда в&nbsp;группе от&nbsp;2&nbsp;учеников и&nbsp;преподаватель согласен.</p>
+        <p><span class="todo">[Состав группы: из CRM]</span></p>
+      </article>
+      <article class="file" id="list-ozhidaniya">
+        <h3>Лист ожидания</h3>
+        <p>Дополнительные курсы: цигун, рейки, <span class="todo">[другое]</span></p>
+      </article>
+      <article class="file" id="soglasiya">
+        <h3>Согласия</h3>
+        <p>Без галочки согласия заявка с&nbsp;сайта не&nbsp;уходит. В&nbsp;CRM храним дату и&nbsp;текст согласия.</p>
+        <p><span class="todo">[Текст согласия]</span></p>
+      </article>
+      <article class="file" id="udalenie">
+        <h3>Удалить по просьбе</h3>
+        <p>Удаляем человека из&nbsp;CRM, рассылки и&nbsp;кабинета и&nbsp;пишем ему, что сделано.</p>
+        <p><span class="todo">[Срок ответа]</span></p>
+      </article>
+      <article class="file" id="gde-hranitsya">
+        <h3>Где и сколько хранится</h3>
+        <p>Сервис должен хранить данные в&nbsp;ЕС.</p>
+        <dl>
+          <dt>Где сейчас</dt><dd><span class="todo">[Бот-платформа: страна хранения]</span></dd>
+          <dt>Срок</dt><dd><span class="todo">[Сколько месяцев без ответа]</span></dd>
+        </dl>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Школа Навара, управление</p>
+      <p><a href="../site/index.html">Сайт</a></p>
+      <p><a href="../site/kabinet.html">Кабинет ученика</a></p>
+    </div>
+  </footer>
+
+  <script src="../site/js/loader.js"></script>
+  <script src="../site/js/gold-button.js"></script>
+  <script src="../site/js/theme-switcher.js"></script>
+  <script src="../site/js/header.js"></script>
+  <script src="js/roli.js"></script>
+  <script src="../site/js/glass-folder.js"></script>
+</body>
+</html>

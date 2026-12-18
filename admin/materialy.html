@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Материалы — управление, Навара</title>
+  <link rel="preload" href="../site/fonts/dejavu-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../site/fonts/jost-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="../site/js/theme-init.js"></script>
+  <link rel="stylesheet" href="../site/css/style.css">
+  <link rel="stylesheet" href="../site/css/theme-switcher.css">
+  <link rel="stylesheet" href="../site/css/loader.css">
+  <link rel="stylesheet" href="../site/css/glass-folder.css">
+  <link rel="stylesheet" href="../site/css/svyaz.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="icon" href="../site/img/favicon.svg" type="image/svg+xml">
+</head>
+<body class="admin no-sticky" data-section="materialy">
+  <p class="demo-bar">Макет панели: входа и&nbsp;данных людей здесь нет. На&nbsp;сайт она не&nbsp;публикуется.</p>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html" aria-label="Навара, управление: обзор">Навара</a>
+      <div class="side">
+        <nav class="side__nav" aria-label="Разделы панели">
+          <a href="index.html" data-section="obzor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h6v6h-6zM13.5 4.5h6v6h-6zM4.5 13.5h6v6h-6zM13.5 13.5h6v6h-6z"/></svg>Обзор</a>
+          <a href="kalendar.html" data-section="kalendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16v13H4zM4 10.5h16M8.5 4v4M15.5 4v4"/></svg>Календарь</a>
+          <a href="soobshcheniya.html" data-section="soobshcheniya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11H11l-4.5 3.5v-3.5H4zM8 9.5h8M8 12.5h5"/></svg>Переписка</a>
+          <a href="podderzhka.html" data-section="podderzhka"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM9.8 9.8a2.3 2.3 0 1 1 3.3 2.1c-.8.4-1.1.8-1.1 1.6M12 16.2v.1"/></svg>Поддержка</a>
+          <a href="materialy.html" data-section="materialy" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 18.5v-12h6l2 2.5h9v9.5z"/></svg>Материалы</a>
+          <a href="analitika.html" data-section="analitika"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6.5 16.5v-5M12 16.5V5M17.5 16.5V9"/></svg>Аналитика</a>
+          <a href="reklama.html" data-section="reklama"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l8 4.5v-13L7 10zM18 9.5a4 4 0 0 1 0 5"/></svg>Реклама</a>
+          <a href="crm.html" data-section="crm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.2 3.2 0 1 0 0-6.4A3.2 3.2 0 0 0 9 11zM3 19.5c0-3.5 2.6-5.5 6-5.5s6 2 6 5.5M16 5a3 3 0 0 1 0 5.8M17.5 14.4c2.2.6 3.5 2.4 3.5 5.1"/></svg>CRM</a>
+          <a href="dostup.html" data-section="dostup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3M12 14.5v2"/></svg>Доступ</a>
+        </nav>
+        <div class="side__role">
+          <label for="rol">Посмотреть как</label>
+          <select id="rol"><option value="admin">Администратор</option><option value="kurator">Куратор</option><option value="instruktor">Инструктор</option><option value="reklama">Помощник по&nbsp;рекламе</option></select>
+        </div>
+      </div>
+      <div class="theme-switcher-slot" data-theme-switcher></div>
+    </div>
+  </header>
+
+  <div class="top">
+    <section class="page-hero">
+      <div class="narrow">
+        <h1>Материалы</h1>
+        <p class="lede">Файлы для учеников и&nbsp;команды, по&nbsp;папкам.</p>
+        <p class="hero-note">Макет: файл никуда не&nbsp;загружается, в&nbsp;списке только имя и&nbsp;размер.</p>
+      </div>
+    </section>
+  </div>
+
+  <main>
+    <section class="section sky-out desk-section" aria-label="Папки">
+      <div class="container">
+        <!-- Папка = список ссылок. Как добавить свою — docs/references/glass-folder.md -->
+        <div class="desk">
+          <section class="folder" id="papka-zanyatiya" data-folder data-art="nebo" data-words="раздел,раздела,разделов">
+            <h2 class="folder__title">К занятиям</h2>
+            <ul class="folder__files">
+              <li><a href="#zanyatiya-faily">Файлы папки</a> <small>список</small></li>
+              <li><a href="#zanyatiya-dobavit">Добавить файл</a></li>
+            </ul>
+            <p class="folder__note">Что посмотреть до и после</p>
+          </section>
+          <section class="folder" id="papka-teksty" data-folder data-art="zoloto" data-words="раздел,раздела,разделов">
+            <h2 class="folder__title">Тексты</h2>
+            <ul class="folder__files">
+              <li><a href="#teksty-faily">Файлы папки</a> <small>список</small></li>
+              <li><a href="#teksty-dobavit">Добавить файл</a></li>
+            </ul>
+            <p class="folder__note">Статьи и конспекты</p>
+          </section>
+          <section class="folder" id="papka-audio" data-folder data-art="farfor" data-words="раздел,раздела,разделов">
+            <h2 class="folder__title">Аудио и видео</h2>
+            <ul class="folder__files">
+              <li><a href="#audio-faily">Файлы папки</a> <small>список</small></li>
+              <li><a href="#audio-dobavit">Добавить файл</a></li>
+            </ul>
+            <p class="folder__note">Записи для учеников</p>
+          </section>
+          <section class="folder" id="papka-komanda" data-folder data-art="noch" data-words="раздел,раздела,разделов">
+            <h2 class="folder__title">Для команды</h2>
+            <ul class="folder__files">
+              <li><a href="#komanda-faily">Файлы папки</a> <small>список</small></li>
+              <li><a href="#komanda-dobavit">Добавить файл</a></li>
+            </ul>
+            <p class="folder__note">Ученики не видят</p>
+          </section>
+          <section class="folder" id="papka-pravila" data-folder data-art="rassvet" data-words="раздел,раздела,разделов">
+            <h2 class="folder__title">Что не загружаем</h2>
+            <ul class="folder__files">
+              <li><a href="#vnutrennee">Внутренние практики</a></li>
+              <li><a href="#dannye-lyudei">Данные людей</a></li>
+              <li><a href="#prava">Права</a></li>
+            </ul>
+            <p class="folder__note">Прочитать перед загрузкой</p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- Листы: открываются по нажатию на файл в папке -->
+    <div class="files narrow">
+      <article class="file" id="zanyatiya-faily">
+        <h3>Файлы папки</h3>
+        <ul class="filelist" data-files="zanyatiya"></ul>
+      </article>
+      <article class="file" id="zanyatiya-dobavit">
+        <h3>Добавить файл</h3>
+        <form data-upload="zanyatiya">
+        <div class="field"><label for="zanyatiya-f">Файл</label><input type="file" id="zanyatiya-f" name="file" multiple required></div>
+        <div class="field"><label for="zanyatiya-a">Кто видит</label><select id="zanyatiya-a" name="access"><option value="all">Ученики, в&nbsp;кабинете</option><option value="team">Только команда</option></select></div>
+        <button type="submit" class="btn btn-gold btn-gold--light">Добавить</button>
+        <p class="field-note" role="status"></p>
+        </form>
+      </article>
+      <article class="file" id="teksty-faily">
+        <h3>Файлы папки</h3>
+        <ul class="filelist" data-files="teksty"></ul>
+      </article>
+      <article class="file" id="teksty-dobavit">
+        <h3>Добавить файл</h3>
+        <form data-upload="teksty">
+        <div class="field"><label for="teksty-f">Файл</label><input type="file" id="teksty-f" name="file" multiple required></div>
+        <div class="field"><label for="teksty-a">Кто видит</label><select id="teksty-a" name="access"><option value="all">Ученики, в&nbsp;кабинете</option><option value="team">Только команда</option></select></div>
+        <button type="submit" class="btn btn-gold btn-gold--light">Добавить</button>
+        <p class="field-note" role="status"></p>
+        </form>
+      </article>
+      <article class="file" id="audio-faily">
+        <h3>Файлы папки</h3>
+        <ul class="filelist" data-files="audio"></ul>
+      </article>
+      <article class="file" id="audio-dobavit">
+        <h3>Добавить файл</h3>
+        <form data-upload="audio">
+        <div class="field"><label for="audio-f">Файл</label><input type="file" id="audio-f" name="file" multiple required></div>
+        <div class="field"><label for="audio-a">Кто видит</label><select id="audio-a" name="access"><option value="all">Ученики, в&nbsp;кабинете</option><option value="team">Только команда</option></select></div>
+        <button type="submit" class="btn btn-gold btn-gold--light">Добавить</button>
+        <p class="field-note" role="status"></p>
+        </form>
+      </article>
+      <article class="file" id="komanda-faily">
+        <h3>Файлы папки</h3>
+        <ul class="filelist" data-files="komanda"></ul>
+      </article>
+      <article class="file" id="komanda-dobavit">
+        <h3>Добавить файл</h3>
+        <form data-upload="komanda">
+        <div class="field"><label for="komanda-f">Файл</label><input type="file" id="komanda-f" name="file" multiple required></div>
+        <div class="field"><label for="komanda-a">Кто видит</label><select id="komanda-a" name="access"><option value="team">Только команда</option></select></div>
+        <button type="submit" class="btn btn-gold btn-gold--light">Добавить</button>
+        <p class="field-note" role="status"></p>
+        </form>
+      </article>
+      <article class="file" id="vnutrennee">
+        <h3>Внутренние практики</h3>
+        <p>Мантры, тексты инициаций и&nbsp;внутренние практики сюда не&nbsp;кладём.</p>
+      </article>
+      <article class="file" id="dannye-lyudei">
+        <h3>Данные людей</h3>
+        <p>Анкеты, фото и&nbsp;документы учеников — только в&nbsp;CRM.</p>
+      </article>
+      <article class="file" id="prava">
+        <h3>Права</h3>
+        <p>Загружаем своё или с&nbsp;понятными правами на&nbsp;использование.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Школа Навара, управление</p>
+      <p><a href="../site/index.html">Сайт</a></p>
+      <p><a href="../site/kabinet.html">Кабинет ученика</a></p>
+    </div>
+  </footer>
+
+  <script src="../site/js/loader.js"></script>
+  <script src="../site/js/gold-button.js"></script>
+  <script src="../site/js/theme-switcher.js"></script>
+  <script src="../site/js/header.js"></script>
+  <script src="../site/js/demo-svyaz.js"></script>
+  <script src="js/materialy.js"></script>
+  <script src="js/roli.js"></script>
+  <script src="../site/js/glass-folder.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Бесплатное первое занятие — Навара</title>
+  <link rel="preload" href="fonts/dejavu-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jost-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="js/theme-init.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/theme-switcher.css">
+  <link rel="stylesheet" href="css/loader.css">
+  <link rel="stylesheet" href="css/zapis.css">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+</head>
+<body class="booking-page">
+  <p class="demo-bar">Демо-версия: форма ничего не отправляет. Пометки <span class="todo">[уточнить у Марии]</span> — где нужны данные.</p>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html" aria-label="Школа Навара — на главную">Навара</a>
+      <div class="theme-switcher-slot" data-theme-switcher></div>
+      <a class="btn btn-gold btn-gold--light btn-small header-cta" href="index.html#zapis">Записаться на созвон</a>
+    </div>
+  </header>
+
+  <div class="top">
+    <section class="page-hero">
+      <div class="narrow">
+        <p class="eyebrow">Школа Навара</p>
+        <h1>Бесплатное первое занятие</h1>
+      </div>
+    </section>
+  </div>
+
+  <main>
+    <section class="section sky-out" aria-label="Запись на первое занятие">
+      <div class="booking">
+        <div class="container">
+          <div class="booking__grid">
+            <div class="booking__info">
+              <p class="booking__lede">Познакомиться с&nbsp;практикой спокойно, с&nbsp;самого начала.</p>
+              <ul class="checks">
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg><span>Онлайн, в&nbsp;группе, 2,5–3&nbsp;часа</span></li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg><span>Цигун и&nbsp;хатха-йога с&nbsp;объяснениями</span></li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg><span>Медитация с&nbsp;объяснениями</span></li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg><span>Отказываться от&nbsp;своей веры не&nbsp;нужно</span></li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg><span>Продолжать или нет — решаете вы</span></li>
+              </ul>
+            </div>
+
+            <div class="booking__form">
+              <form data-demo method="post" aria-labelledby="zapis-title">
+                <h2 id="zapis-title" class="sr-only">Записаться на&nbsp;занятие</h2>
+
+                <div class="placeholder-box">Выбор даты — календарь по&nbsp;логике сайта Алины <span class="todo">[уточнить у Марии]</span></div>
+
+                <div class="field">
+                  <label for="z-name">Имя</label>
+                  <input type="text" id="z-name" name="name" autocomplete="given-name" required>
+                </div>
+
+                <fieldset>
+                  <legend>Как с&nbsp;вами связаться</legend>
+                  <div class="choice">
+                    <label><input type="radio" name="contact_method" value="telegram" checked><span>Telegram</span></label>
+                    <label><input type="radio" name="contact_method" value="email"><span>E-mail</span></label>
+                  </div>
+                  <p class="field-note">Из&nbsp;России надёжнее e-mail.</p>
+                </fieldset>
+
+                <div class="field">
+                  <label for="z-contact">Ник в&nbsp;Telegram или e-mail</label>
+                  <input type="text" id="z-contact" name="contact" autocomplete="off" required>
+                </div>
+
+                <div class="field">
+                  <label for="z-question">Вопрос, если есть</label>
+                  <textarea id="z-question" name="question"></textarea>
+                </div>
+
+                <input type="hidden" name="request_type" value="lesson">
+                <input type="hidden" name="utm_source">
+                <input type="hidden" name="utm_medium">
+                <input type="hidden" name="utm_campaign">
+                <input type="hidden" name="utm_content">
+                <input type="hidden" name="utm_term">
+
+                <label class="consent"><input type="checkbox" name="consent" required><span><span class="todo">[текст согласия — уточнить у Марии]</span></span></label>
+                <p class="privacy-link"><a href="privacy.html">Политика конфиденциальности</a></p>
+
+                <button class="btn btn-gold btn-warm" type="submit">Записаться на занятие</button>
+                <p class="form-status" role="status" hidden>Демо-версия: заявка не&nbsp;отправлена, CRM ещё не&nbsp;подключена.</p>
+              </form>
+            </div>
+
+            <div class="booking__next">
+              <h2>Что дальше</h2>
+              <p>С&nbsp;вами свяжутся и&nbsp;назовут дату: она появится, когда наберётся группа.</p>
+              <p>Хотите сначала поговорить? Есть <a href="index.html#zapis">бесплатный созвон с&nbsp;куратором</a>.</p>
+              <img class="arch" src="img/mountains.svg" alt="" width="1200" height="800" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="container"><p class="back-link"><a href="index.html">← На главную</a></p></div>
+    </section>
+  </main>
+
+  <img class="waves waves-footer" src="img/waves-down.svg" alt="" width="1440" height="200" aria-hidden="true">
+  <footer class="site-footer">
+    <div class="container">
+      <p>Школа Навара</p>
+      <p>Контакты <span class="todo">[уточнить у Марии]</span></p>
+      <p><a href="biblioteka.html">Библиотека</a></p>
+      <p><a href="karta.html">Центры школы</a></p>
+      <p><a href="podderzhka.html">Поддержка</a></p>
+      <p><a href="privacy.html">Политика конфиденциальности</a></p>
+    </div>
+  </footer>
+
+  <script src="js/loader.js"></script>
+  <script src="js/utm-links.js"></script>
+  <script src="js/forms.js"></script>
+  <script src="js/gold-button.js"></script>
+  <script src="js/theme-switcher.js"></script>
+  <script src="js/header.js"></script>
+</body>
+</html>

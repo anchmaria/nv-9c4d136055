@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Доступ — управление, Навара</title>
+  <link rel="preload" href="../site/fonts/dejavu-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../site/fonts/jost-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="../site/js/theme-init.js"></script>
+  <link rel="stylesheet" href="../site/css/style.css">
+  <link rel="stylesheet" href="../site/css/theme-switcher.css">
+  <link rel="stylesheet" href="../site/css/loader.css">
+  <link rel="stylesheet" href="../site/css/glass-folder.css">
+  <link rel="stylesheet" href="../site/css/svyaz.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="icon" href="../site/img/favicon.svg" type="image/svg+xml">
+</head>
+<body class="admin no-sticky" data-section="dostup">
+  <p class="demo-bar">Макет панели: входа и&nbsp;данных людей здесь нет. На&nbsp;сайт она не&nbsp;публикуется.</p>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html" aria-label="Навара, управление: обзор">Навара</a>
+      <div class="side">
+        <nav class="side__nav" aria-label="Разделы панели">
+          <a href="index.html" data-section="obzor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h6v6h-6zM13.5 4.5h6v6h-6zM4.5 13.5h6v6h-6zM13.5 13.5h6v6h-6z"/></svg>Обзор</a>
+          <a href="kalendar.html" data-section="kalendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16v13H4zM4 10.5h16M8.5 4v4M15.5 4v4"/></svg>Календарь</a>
+          <a href="soobshcheniya.html" data-section="soobshcheniya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11H11l-4.5 3.5v-3.5H4zM8 9.5h8M8 12.5h5"/></svg>Переписка</a>
+          <a href="podderzhka.html" data-section="podderzhka"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM9.8 9.8a2.3 2.3 0 1 1 3.3 2.1c-.8.4-1.1.8-1.1 1.6M12 16.2v.1"/></svg>Поддержка</a>
+          <a href="materialy.html" data-section="materialy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 18.5v-12h6l2 2.5h9v9.5z"/></svg>Материалы</a>
+          <a href="analitika.html" data-section="analitika"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6.5 16.5v-5M12 16.5V5M17.5 16.5V9"/></svg>Аналитика</a>
+          <a href="reklama.html" data-section="reklama"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l8 4.5v-13L7 10zM18 9.5a4 4 0 0 1 0 5"/></svg>Реклама</a>
+          <a href="crm.html" data-section="crm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.2 3.2 0 1 0 0-6.4A3.2 3.2 0 0 0 9 11zM3 19.5c0-3.5 2.6-5.5 6-5.5s6 2 6 5.5M16 5a3 3 0 0 1 0 5.8M17.5 14.4c2.2.6 3.5 2.4 3.5 5.1"/></svg>CRM</a>
+          <a href="dostup.html" data-section="dostup" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3M12 14.5v2"/></svg>Доступ</a>
+        </nav>
+        <div class="side__role">
+          <label for="rol">Посмотреть как</label>
+          <select id="rol"><option value="admin">Администратор</option><option value="kurator">Куратор</option><option value="instruktor">Инструктор</option><option value="reklama">Помощник по&nbsp;рекламе</option></select>
+        </div>
+      </div>
+      <div class="theme-switcher-slot" data-theme-switcher></div>
+    </div>
+  </header>
+
+  <div class="top">
+    <section class="page-hero">
+      <div class="narrow">
+        <h1>Доступ</h1>
+        <p class="lede">Кто входит в&nbsp;панель и&nbsp;что видит.</p>
+      </div>
+    </section>
+  </div>
+
+  <main>
+    <section class="section section-tight" aria-label="Команда и роли">
+      <div class="container">
+        <div class="work work--half">
+          <form class="panel-card" id="dat-dostup" data-invite>
+            <h2>Дать доступ</h2>
+            <p class="panel-card__lede">Преподавателю или члену команды.</p>
+            <div class="field"><label for="d-name">Имя</label><input type="text" id="d-name" name="name" autocomplete="off" required></div>
+            <div class="field"><label for="d-mail">E-mail</label><input type="email" id="d-mail" name="email" autocomplete="off" required><p class="field-note">Сюда придёт приглашение.</p></div>
+            <div class="field"><label for="d-role">Роль</label><select id="d-role" name="role"><option value="instruktor">Инструктор</option><option value="kurator">Куратор</option><option value="reklama">Помощник по&nbsp;рекламе</option><option value="admin">Администратор</option></select></div>
+            <button type="submit" class="btn btn-gold btn-gold--light">Создать приглашение</button>
+            <p class="field-note" role="status"></p>
+          </form>
+          <div class="panel-card" id="komanda">
+            <h2>Команда</h2>
+            <ul class="team" data-team></ul>
+            <p class="panel-card__lede">Администратор меняет роль или закрывает доступ в&nbsp;один шаг.</p>
+          </div>
+        </div>
+        <div class="panel-card" id="roli">
+          <h2>Роли</h2>
+          <p class="panel-card__lede">Что видит каждая. Это предложение, утверждает Мария.</p>
+          <div class="scroll" tabindex="0" role="region" aria-label="Таблица ролей"><table class="plain roles" data-roles></table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section sky-out desk-section" aria-label="Папки">
+      <div class="container">
+        <!-- Папка = список ссылок. Как добавить свою — docs/references/glass-folder.md -->
+        <div class="desk">
+          <section class="folder" id="papka-roli" data-folder data-art="nebo" data-words="роль,роли,ролей">
+            <h2 class="folder__title">Кто что видит</h2>
+            <ul class="folder__files">
+              <li><a href="#administrator">Администратор</a> <small>всё</small></li>
+              <li><a href="#rol-kurator">Куратор</a> <small>люди</small></li>
+              <li><a href="#rol-reklama">Помощник по рекламе</a> <small>реклама</small></li>
+              <li><a href="#rol-instruktor">Инструктор</a> <small>своя группа</small></li>
+              <li><a href="#rol-uchenik">Ученик</a> <small>кабинет</small></li>
+            </ul>
+            <p class="folder__note">Предложение, утверждает Мария</p>
+          </section>
+          <section class="folder" id="papka-vhod" data-folder data-art="zoloto" data-words="раздел,раздела,разделов">
+            <h2 class="folder__title">Вход</h2>
+            <ul class="folder__files">
+              <li><a href="#kak-voiti">Как войти</a></li>
+              <li><a href="#klyuchi">Ключи и пароли</a></li>
+              <li><a href="#zhurnal">Журнал</a></li>
+            </ul>
+            <p class="folder__note">Как защищена панель</p>
+          </section>
+          <section class="folder" id="papka-zapusk" data-folder data-art="rassvet" data-words="раздел,раздела,разделов">
+            <h2 class="folder__title">Запуск</h2>
+            <ul class="folder__files">
+              <li><a href="#reshaet-mariya">Что решает Мария</a> <small>5 вопросов</small></li>
+              <li><a href="#poryadok">Порядок работ</a></li>
+            </ul>
+            <p class="folder__note">Что нужно, чтобы заработало</p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- Листы: открываются по нажатию на файл в папке -->
+    <div class="files narrow">
+      <article class="file" id="administrator">
+        <h3>Администратор</h3>
+        <dl>
+          <dt>Видит</dt><dd>Все разделы и&nbsp;журнал, раздаёт доступы</dd>
+          <dt>Не&nbsp;видит</dt><dd>—</dd>
+          <dt>Кто</dt><dd><span class="todo">[Мария и кто ещё]</span></dd>
+        </dl>
+      </article>
+      <article class="file" id="rol-kurator">
+        <h3>Куратор</h3>
+        <dl>
+          <dt>Видит</dt><dd>Календарь, переписку, поддержку, материалы, CRM, аналитику</dd>
+          <dt>Не&nbsp;видит</dt><dd>Рекламу, доступы и&nbsp;журнал</dd>
+          <dt>Кто</dt><dd><span class="todo">[Имя]</span></dd>
+        </dl>
+      </article>
+      <article class="file" id="rol-reklama">
+        <h3>Помощник по рекламе</h3>
+        <dl>
+          <dt>Видит</dt><dd>Рекламу и&nbsp;аналитику: только числа</dd>
+          <dt>Не&nbsp;видит</dt><dd>Имена, контакты и&nbsp;ответы людей</dd>
+          <dt>Кто</dt><dd><span class="todo">[Имя, если нужен]</span></dd>
+        </dl>
+      </article>
+      <article class="file" id="rol-instruktor">
+        <h3>Инструктор</h3>
+        <dl>
+          <dt>Видит</dt><dd>Календарь, переписку и&nbsp;материалы своей группы</dd>
+          <dt>Не&nbsp;видит</dt><dd>Заявки, рекламу, чужие группы</dd>
+          <dt>Кто</dt><dd><span class="todo">[Имя]</span></dd>
+        </dl>
+      </article>
+      <article class="file" id="rol-uchenik">
+        <h3>Ученик</h3>
+        <dl>
+          <dt>Видит</dt><dd>Только свой кабинет «Практика»</dd>
+          <dt>Не&nbsp;видит</dt><dd>Панель управления и&nbsp;других людей</dd>
+          <dt>Кто</dt><dd><span class="todo">Каждый ученик</span></dd>
+        </dl>
+      </article>
+      <article class="file" id="kak-voiti">
+        <h3>Как войти</h3>
+        <p>Администратор создаёт приглашение. Человек входит с&nbsp;одноразовым паролем и&nbsp;сразу задаёт свой.</p>
+        <p>У&nbsp;администратора и&nbsp;куратора — ещё и&nbsp;код с&nbsp;телефона.</p>
+        <p>Права проверяет сервер. Пароль, спрятанный в&nbsp;самой странице, никого не&nbsp;остановит.</p>
+      </article>
+      <article class="file" id="klyuchi">
+        <h3>Ключи и пароли</h3>
+        <p>Пароль знает только сам человек, администратору он не&nbsp;виден. Забыл — новое приглашение.</p>
+        <p>Ключ от&nbsp;CRM лежит в&nbsp;настройках хостинга и&nbsp;в&nbsp;браузер не&nbsp;попадает.</p>
+      </article>
+      <article class="file" id="zhurnal">
+        <h3>Журнал</h3>
+        <p>Кто и&nbsp;когда входил, открывал карточку, менял этап или удалял данные.</p>
+        <p><span class="todo">[Сколько хранить журнал]</span></p>
+      </article>
+      <article class="file" id="reshaet-mariya">
+        <h3>Что решает Мария</h3>
+        <ul>
+          <li>Где живут переписка и&nbsp;файлы: в&nbsp;бот-платформе или в&nbsp;своей базе в&nbsp;ЕС</li>
+          <li>Какая бот-платформа и&nbsp;есть&nbsp;ли у&nbsp;неё доступ для программ (API)</li>
+          <li>Кому, кроме тебя, нужен вход</li>
+          <li>Аналитика: Plausible или Umami</li>
+          <li>Какой хостинг</li>
+        </ul>
+      </article>
+      <article class="file" id="poryadok">
+        <h3>Порядок работ</h3>
+        <ul>
+          <li>Хостинг и&nbsp;закрытый адрес панели</li>
+          <li>Вход, роли, приглашения</li>
+          <li>Календарь и&nbsp;бронь созвона из&nbsp;кабинета</li>
+          <li>Переписка, поддержка, материалы</li>
+          <li>Аналитика и&nbsp;итоги рекламы</li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Школа Навара, управление</p>
+      <p><a href="../site/index.html">Сайт</a></p>
+      <p><a href="../site/kabinet.html">Кабинет ученика</a></p>
+    </div>
+  </footer>
+
+  <script src="../site/js/loader.js"></script>
+  <script src="../site/js/gold-button.js"></script>
+  <script src="../site/js/theme-switcher.js"></script>
+  <script src="../site/js/header.js"></script>
+  <script src="js/roli.js"></script>
+  <script src="../site/js/glass-folder.js"></script>
+</body>
+</html>
